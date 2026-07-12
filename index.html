@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arielle Stevenson — Creative Operator &amp; Builder</title>
+  <meta name="description" content="Arielle Stevenson is a creative operator and AI-native builder based in Brooklyn, NY. The route was never straight. The throughline was always clear." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="top">
+    <div class="navbar-inner">
+      <a class="brand" href="#home" aria-label="Arielle Stevenson — back to top">
+        <span class="brand-name">ARIELLE STEVENSON</span>
+        <span class="brand-subtitle">CREATIVE OPERATOR &amp; BUILDER</span>
+      </a>
+      <div class="navbar-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home">Home</a>
+          <a href="#work">Projects</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact Me</a>
+        </nav>
+        <span class="nav-location" aria-label="Location: Brooklyn, New York">40.6782° N / 73.9442° W · Brooklyn, NY</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="dot dot-blue" aria-hidden="true"></span> NOW DEPARTING · BROOKLYN, NY</p>
+          <h1 id="hero-heading">
+            The route was never straight.<br />
+            <span class="hero-heading-accent">The throughline was always clear.</span>
+          </h1>
+          <p class="hero-support">Across entrepreneurship, operations, production, talent management, and AI experimentation, I&rsquo;ve learned how to turn moving parts into clear systems, stronger stories, and useful digital experiences.</p>
+          <a class="btn btn-primary" href="#journey">Explore the Journey</a>
+        </div>
+
+        <!-- ============ TRANSIT DIAGRAM ============ -->
+        <div class="hero-visual" id="hero-visual">
+
+          <!-- Desktop / tablet: horizontal diagram -->
+          <svg class="transit-map transit-map-desktop" viewBox="0 0 1200 452" role="img" aria-label="Transit diagram: a squiggly scenic route with six stops — Entrepreneurship, Business Building, Operations, Production, Talent Management, and AI Experimentation — above a straight express throughline from Creative Operator to AI-Native Builder.">
+            <!-- line captions -->
+            <text class="line-caption line-caption-taupe" x="62" y="38">LINE 1 · THE SCENIC ROUTE</text>
+            <text class="line-caption line-caption-blue" x="62" y="310">LINE 2 · THE THROUGHLINE (EXPRESS)</text>
+
+            <!-- scenic route path -->
+            <path id="scenic-path" class="route-path scenic-path" pathLength="1"
+              d="M80,170 C150,90 210,80 280,110 C360,145 400,215 480,200 C560,185 600,120 680,110 C765,100 800,215 880,205 C960,196 1010,105 1090,120" />
+
+            <!-- transfer connector: AI Experimentation down to throughline -->
+            <line class="transfer-line" x1="1090" y1="134" x2="1090" y2="326" />
+
+            <!-- throughline path -->
+            <path id="express-path" class="route-path express-path" pathLength="1" d="M60,340 L1140,340" />
+
+            <!-- lavender interchange ticks on throughline -->
+            <g class="interchange-ticks" aria-hidden="true">
+              <circle cx="380" cy="340" r="5" />
+              <circle cx="620" cy="340" r="5" />
+              <circle cx="860" cy="340" r="5" />
+            </g>
+
+            <!-- scenic stops -->
+            <g class="stops scenic-stops">
+              <a href="#stop-01" class="stop-link" style="--stagger: 0" aria-label="Stop 1: Entrepreneurship — go to journey section"
+                 data-tip-title="Entrepreneurship"
+                 data-tip-copy="Built from scratch through Babes &amp; Bellies, a maternity experience brand.">
+                <circle class="stop-hit" cx="80" cy="170" r="30" />
+                <circle class="stop-dot" cx="80" cy="170" r="11" />
+                <text class="stop-label" x="80" y="208" text-anchor="middle">Entrepreneurship</text>
+              </a>
+              <a href="#stop-02" class="stop-link" style="--stagger: 1" aria-label="Stop 2: Business Building — go to journey section"
+                 data-tip-title="Business Building"
+                 data-tip-copy="Turned creative ideas into packages, promotions, customer journeys, content, partnerships, and bookable experiences.">
+                <circle class="stop-hit" cx="280" cy="110" r="30" />
+                <circle class="stop-dot" cx="280" cy="110" r="11" />
+                <text class="stop-label" x="280" y="82" text-anchor="middle">Business Building</text>
+              </a>
+              <a href="#stop-03" class="stop-link" style="--stagger: 2" aria-label="Stop 3: Operations — go to journey section"
+                 data-tip-title="Operations"
+                 data-tip-copy="Built operations experience at Uber and Via through onboarding, workflow support, coordination, and people-centered systems.">
+                <circle class="stop-hit" cx="480" cy="200" r="30" />
+                <circle class="stop-dot" cx="480" cy="200" r="11" />
+                <text class="stop-label" x="480" y="238" text-anchor="middle">Operations</text>
+              </a>
+              <a href="#stop-04" class="stop-link" style="--stagger: 3" aria-label="Stop 4: Production — go to journey section"
+                 data-tip-title="Production"
+                 data-tip-copy="Spearheaded projects, built teams, managed clients, and kept high-pressure creative work moving.">
+                <circle class="stop-hit" cx="680" cy="110" r="30" />
+                <circle class="stop-dot" cx="680" cy="110" r="11" />
+                <text class="stop-label" x="680" y="82" text-anchor="middle">Production</text>
+              </a>
+              <a href="#stop-05" class="stop-link" style="--stagger: 4" aria-label="Stop 5: Talent Management — go to journey section"
+                 data-tip-title="Talent Management"
+                 data-tip-copy="Supported creative talent through communication, logistics, client needs, and execution.">
+                <circle class="stop-hit" cx="880" cy="205" r="30" />
+                <circle class="stop-dot" cx="880" cy="205" r="11" />
+                <text class="stop-label" x="880" y="243" text-anchor="middle">Talent Management</text>
+              </a>
+              <a href="#stop-06" class="stop-link stop-transfer" style="--stagger: 5" aria-label="Stop 6: AI Experimentation, the transfer point — go to journey section"
+                 data-tip-title="AI Experimentation"
+                 data-tip-copy="Used AI to strengthen Babes &amp; Bellies marketing and streamline my workflow as a talent manager and producer.">
+                <circle class="stop-hit" cx="1090" cy="120" r="30" />
+                <circle class="pulse-ring" cx="1090" cy="120" r="11" />
+                <circle class="stop-dot stop-dot-transfer" cx="1090" cy="120" r="11" />
+                <text class="stop-label stop-label-transfer" x="1090" y="92" text-anchor="middle">AI Experimentation</text>
+                <text class="transfer-badge" x="1090" y="70" text-anchor="middle">TRANSFER POINT</text>
+              </a>
+            </g>
+
+            <!-- throughline endpoints -->
+            <g class="stops express-stops">
+              <a href="#throughline" class="stop-link stop-link-express" style="--stagger: 6" aria-label="Throughline start: Creative Operator — go to throughline section"
+                 data-tip-title="Creative Operator"
+                 data-tip-copy="I connect ideas, people, timelines, and execution.">
+                <circle class="stop-hit" cx="80" cy="340" r="30" />
+                <circle class="stop-dot stop-dot-express" cx="80" cy="340" r="11" />
+                <text class="stop-label stop-label-express" x="80" y="378" text-anchor="middle">Creative Operator</text>
+              </a>
+              <a href="#throughline" class="stop-link stop-link-express" style="--stagger: 7" aria-label="Throughline end: AI-Native Builder — go to throughline section"
+                 data-tip-title="AI-Native Builder"
+                 data-tip-copy="Now building AI-supported websites, workflows, tools, and digital experiences.">
+                <circle class="stop-hit" cx="1120" cy="340" r="30" />
+                <circle class="stop-dot stop-dot-express" cx="1120" cy="340" r="11" />
+                <text class="stop-label stop-label-express" x="1120" y="378" text-anchor="middle">AI-Native Builder</text>
+              </a>
+            </g>
+          </svg>
+
+          <!-- Mobile: vertical diagram -->
+          <svg class="transit-map transit-map-mobile" viewBox="0 0 360 660" role="img" aria-label="Vertical transit diagram: a curving scenic route with six stops beside a straight express throughline from Creative Operator to AI-Native Builder.">
+            <text class="line-caption line-caption-taupe" x="20" y="24">LINE 1 · SCENIC</text>
+            <text class="line-caption line-caption-blue" x="340" y="24" text-anchor="end">LINE 2 · EXPRESS</text>
+
+            <path id="scenic-path-m" class="route-path scenic-path" pathLength="1"
+              d="M110,70 C100,105 90,135 95,170 C100,205 120,235 125,270 C130,305 100,335 95,370 C90,405 120,435 125,470 C130,505 105,535 110,570" />
+
+            <line class="transfer-line" x1="132" y1="570" x2="288" y2="570" />
+
+            <path id="express-path-m" class="route-path express-path" pathLength="1" d="M310,70 L310,570" />
+
+            <g class="interchange-ticks" aria-hidden="true">
+              <circle cx="310" cy="195" r="4" />
+              <circle cx="310" cy="320" r="4" />
+              <circle cx="310" cy="445" r="4" />
+            </g>
+
+            <g class="stops scenic-stops">
+              <a href="#stop-01" class="stop-link" style="--stagger: 0" aria-label="Stop 1: Entrepreneurship — go to journey section"
+                 data-tip-title="Entrepreneurship"
+                 data-tip-copy="Built from scratch through Babes &amp; Bellies, a maternity experience brand.">
+                <circle class="stop-hit" cx="110" cy="70" r="24" />
+                <circle class="stop-dot" cx="110" cy="70" r="9" />
+                <text class="stop-label" x="132" y="75">Entrepreneurship</text>
+              </a>
+              <a href="#stop-02" class="stop-link" style="--stagger: 1" aria-label="Stop 2: Business Building — go to journey section"
+                 data-tip-title="Business Building"
+                 data-tip-copy="Turned creative ideas into packages, promotions, customer journeys, content, partnerships, and bookable experiences.">
+                <circle class="stop-hit" cx="95" cy="170" r="24" />
+                <circle class="stop-dot" cx="95" cy="170" r="9" />
+                <text class="stop-label" x="117" y="175">Business Building</text>
+              </a>
+              <a href="#stop-03" class="stop-link" style="--stagger: 2" aria-label="Stop 3: Operations — go to journey section"
+                 data-tip-title="Operations"
+                 data-tip-copy="Built operations experience at Uber and Via through onboarding, workflow support, coordination, and people-centered systems.">
+                <circle class="stop-hit" cx="125" cy="270" r="24" />
+                <circle class="stop-dot" cx="125" cy="270" r="9" />
+                <text class="stop-label" x="147" y="275">Operations</text>
+              </a>
+              <a href="#stop-04" class="stop-link" style="--stagger: 3" aria-label="Stop 4: Production — go to journey section"
+                 data-tip-title="Production"
+                 data-tip-copy="Spearheaded projects, built teams, managed clients, and kept high-pressure creative work moving.">
+                <circle class="stop-hit" cx="95" cy="370" r="24" />
+                <circle class="stop-dot" cx="95" cy="370" r="9" />
+                <text class="stop-label" x="117" y="375">Production</text>
+              </a>
+              <a href="#stop-05" class="stop-link" style="--stagger: 4" aria-label="Stop 5: Talent Management — go to journey section"
+                 data-tip-title="Talent Management"
+                 data-tip-copy="Supported creative talent through communication, logistics, client needs, and execution.">
+                <circle class="stop-hit" cx="125" cy="470" r="24" />
+                <circle class="stop-dot" cx="125" cy="470" r="9" />
+                <text class="stop-label" x="147" y="475">Talent Management</text>
+              </a>
+              <a href="#stop-06" class="stop-link stop-transfer" style="--stagger: 5" aria-label="Stop 6: AI Experimentation, the transfer point — go to journey section"
+                 data-tip-title="AI Experimentation"
+                 data-tip-copy="Used AI to strengthen Babes &amp; Bellies marketing and streamline my workflow as a talent manager and producer.">
+                <circle class="stop-hit" cx="110" cy="570" r="24" />
+                <circle class="pulse-ring" cx="110" cy="570" r="9" />
+                <circle class="stop-dot stop-dot-transfer" cx="110" cy="570" r="9" />
+                <text class="stop-label stop-label-transfer" x="140" y="548" text-anchor="start">AI Experimentation</text>
+                <text class="transfer-badge" x="140" y="528" text-anchor="start">TRANSFER POINT</text>
+              </a>
+            </g>
+
+            <g class="stops express-stops">
+              <a href="#throughline" class="stop-link stop-link-express" style="--stagger: 6" aria-label="Throughline start: Creative Operator — go to throughline section"
+                 data-tip-title="Creative Operator"
+                 data-tip-copy="I connect ideas, people, timelines, and execution.">
+                <circle class="stop-hit" cx="310" cy="70" r="24" />
+                <circle class="stop-dot stop-dot-express" cx="310" cy="70" r="9" />
+                <text class="stop-label stop-label-express" x="336" y="47" text-anchor="end">Creative Operator</text>
+              </a>
+              <a href="#throughline" class="stop-link stop-link-express" style="--stagger: 7" aria-label="Throughline end: AI-Native Builder — go to throughline section"
+                 data-tip-title="AI-Native Builder"
+                 data-tip-copy="Now building AI-supported websites, workflows, tools, and digital experiences.">
+                <circle class="stop-hit" cx="310" cy="570" r="24" />
+                <circle class="stop-dot stop-dot-express" cx="310" cy="570" r="9" />
+                <text class="stop-label stop-label-express" x="336" y="600" text-anchor="end">AI-Native Builder</text>
+              </a>
+            </g>
+          </svg>
+
+          <!-- shared HTML tooltip card -->
+          <div class="tooltip-card" id="hero-tooltip" role="tooltip" hidden>
+            <p class="tooltip-title"></p>
+            <p class="tooltip-copy"></p>
+          </div>
+        </div>
+
+        <!-- ============ HIRING MANAGER EXPRESS TICKER ============ -->
+        <div class="ticker-wrap">
+          <a class="ticker" href="#resume" aria-label="Go to Resume and Receipts.">
+            <span class="ticker-viewport">
+              <span class="ticker-track">
+                <span class="ticker-text">
+                  <strong class="ticker-highlight">HIRING MANAGER EXPRESS</strong>
+                  <span class="ticker-arrow" aria-hidden="true">&rarr;</span>
+                  Skip the scenic route. Next stop: <strong class="ticker-highlight">Resume + Receipts.</strong>
+                </span>
+                <span class="ticker-text" aria-hidden="true">
+                  <strong class="ticker-highlight">HIRING MANAGER EXPRESS</strong>
+                  <span class="ticker-arrow">&rarr;</span>
+                  Skip the scenic route. Next stop: <strong class="ticker-highlight">Resume + Receipts.</strong>
+                </span>
+              </span>
+            </span>
+          </a>
+          <p class="ticker-support">One stop for your resume, proof of work, and contact info.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 1: ABOUT ============ -->
+    <section class="section about reveal" id="about" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-lavender" aria-hidden="true"></span> STATION 01 · ABOUT</p>
+        <h2 id="about-heading">Hey, I&rsquo;m Arielle.</h2>
+        <p class="section-intro">I&rsquo;m a creative operator and AI-native builder based in Brooklyn, NY. My work sits at the intersection of brand-building, operations, production, talent management, and emerging tools. I&rsquo;m at my best when I&rsquo;m turning messy ideas into clear systems, stronger stories, and useful digital experiences.</p>
+        <div class="card-grid card-grid-3">
+          <article class="card identity-card accent-blue">
+            <h3>Creative Operator</h3>
+            <p>I connect ideas, people, timelines, and execution.</p>
+          </article>
+          <article class="card identity-card accent-lavender">
+            <h3>Systems Thinker</h3>
+            <p>I bring structure to moving parts without losing the creative spark.</p>
+          </article>
+          <article class="card identity-card accent-chartreuse">
+            <h3>AI-Native Builder</h3>
+            <p>I use emerging tools to build smarter workflows, websites, and content systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: JOURNEY / SCENIC ROUTE ============ -->
+    <section class="section journey reveal" id="journey" aria-labelledby="journey-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-taupe" aria-hidden="true"></span> STATION 02 · THE JOURNEY</p>
+        <h2 id="journey-heading">The scenic route.</h2>
+        <p class="section-intro">Six stops. One nonlinear path. Every stop built a skill the next one needed.</p>
+
+        <ol class="timeline">
+          <li class="timeline-stop" id="stop-01">
+            <div class="timeline-marker" aria-hidden="true"><span>01</span></div>
+            <div class="timeline-body">
+              <h3>Entrepreneurship</h3>
+              <p>At Babes &amp; Bellies, a maternity experience brand, I helped build the business from the ground up &mdash; shaping the brand, services, customer experience, and marketing foundation.</p>
+              <ul class="tags" aria-label="Skills">
+                <li>Brand Building</li><li>Customer Experience</li><li>Services</li><li>Marketing</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-stop" id="stop-02">
+            <div class="timeline-marker" aria-hidden="true"><span>02</span></div>
+            <div class="timeline-body">
+              <h3>Business Building</h3>
+              <p>At Babes &amp; Bellies, I learned how to turn creative ideas into real business moves: packages, promotions, customer journeys, content, partnerships, and bookable experiences.</p>
+              <ul class="tags" aria-label="Skills">
+                <li>Offers</li><li>Campaigns</li><li>Content</li><li>Partnerships</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-stop" id="stop-03">
+            <div class="timeline-marker" aria-hidden="true"><span>03</span></div>
+            <div class="timeline-body">
+              <h3>Operations</h3>
+              <p>At Uber and Via, I started building my operations muscle &mdash; onboarding people, supporting daily workflows, coordinating details, and learning how systems keep people moving.</p>
+              <ul class="tags" aria-label="Skills">
+                <li>Operations</li><li>Onboarding</li><li>Workflow Support</li><li>Coordination</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-stop" id="stop-04">
+            <div class="timeline-marker" aria-hidden="true"><span>04</span></div>
+            <div class="timeline-body">
+              <h3>Production</h3>
+              <p>In production work, I grew into someone who could spearhead projects, build out teams, manage clients, and keep high-pressure creative work moving.</p>
+              <ul class="tags" aria-label="Skills">
+                <li>Production</li><li>Project Leadership</li><li>Client Management</li><li>Team Building</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-stop" id="stop-05">
+            <div class="timeline-marker" aria-hidden="true"><span>05</span></div>
+            <div class="timeline-body">
+              <h3>Talent Management</h3>
+              <p>In talent-facing work, I learned how to support creative talent through communication, logistics, client needs, approvals, and fast-moving execution.</p>
+              <ul class="tags" aria-label="Skills">
+                <li>Talent Management</li><li>Communication</li><li>Creative Logistics</li><li>Execution</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-stop timeline-stop-transfer" id="stop-06">
+            <div class="timeline-marker timeline-marker-transfer" aria-hidden="true"><span>06</span></div>
+            <div class="timeline-body">
+              <p class="transfer-label">TRANSFER POINT</p>
+              <h3>AI Experimentation</h3>
+              <p>AI started as a practical experiment: I used it to strengthen Babes &amp; Bellies marketing and streamline my workflow as a talent manager and producer. That curiosity became the transfer point into a new era.</p>
+              <ul class="tags" aria-label="Skills">
+                <li>AI Tools</li><li>Workflow Systems</li><li>Marketing Support</li><li>Experimentation</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: THROUGHLINE ============ -->
+    <section class="section throughline reveal" id="throughline" aria-labelledby="throughline-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-blue" aria-hidden="true"></span> STATION 03 · THE EXPRESS LINE</p>
+        <h2 id="throughline-heading">The throughline.</h2>
+        <p class="section-intro">The route changed, but the pattern stayed the same: I&rsquo;ve always been drawn to work that requires creativity, structure, communication, and forward motion.</p>
+        <div class="throughline-cards">
+          <article class="card throughline-card accent-blue">
+            <span class="throughline-node" aria-hidden="true"></span>
+            <h3>Creative Operator</h3>
+            <p>I bring structure to creative work &mdash; connecting people, timelines, ideas, client needs, and execution.</p>
+          </article>
+          <div class="throughline-connector" aria-hidden="true"><span class="throughline-connector-arrow">&rarr;</span></div>
+          <article class="card throughline-card accent-blue">
+            <span class="throughline-node" aria-hidden="true"></span>
+            <h3>AI-Native Builder</h3>
+            <p>I&rsquo;m now using AI-native tools like Cursor to build websites, workflows, content systems, and digital experiences that make creative work smarter and more useful.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: INTERSECTIONS ============ -->
+    <section class="section intersections reveal" id="intersections" aria-labelledby="intersections-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-chartreuse" aria-hidden="true"></span> STATION 04 · TRANSFER STATIONS</p>
+        <h2 id="intersections-heading">Where the lines intersect.</h2>
+        <p class="section-intro">My path has moved through different industries, but the throughline is clear: I know how to build, organize, communicate, and keep creative work moving.</p>
+        <div class="card-grid card-grid-2 intersections-grid">
+          <article class="card intersection-card accent-chartreuse">
+            <span class="intersection-node" aria-hidden="true"></span>
+            <h3>Brand + Business</h3>
+            <p>I turn creative ideas into offers, campaigns, customer journeys, and experiences people can actually book, buy, or remember.</p>
+          </article>
+          <article class="card intersection-card accent-blue">
+            <span class="intersection-node" aria-hidden="true"></span>
+            <h3>Operations + People</h3>
+            <p>I bring order to moving parts &mdash; onboarding, workflows, communication, timelines, and the small details that keep work on track.</p>
+          </article>
+          <article class="card intersection-card accent-lavender">
+            <span class="intersection-node" aria-hidden="true"></span>
+            <h3>Production + Talent</h3>
+            <p>I understand how to support creative talent while managing clients, teams, timelines, and high-pressure execution.</p>
+          </article>
+          <article class="card intersection-card accent-taupe">
+            <span class="intersection-node" aria-hidden="true"></span>
+            <h3>Curiosity + Tools</h3>
+            <p>I use AI as a practical tool for building better systems, stronger marketing, and smarter workflows &mdash; not just as a trend.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: SELECTED WORK ============ -->
+    <section class="section work reveal" id="work" aria-labelledby="work-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-blue" aria-hidden="true"></span> STATION 05 · SELECTED WORK</p>
+        <h2 id="work-heading">Selected work.</h2>
+        <p class="section-intro">A few examples of how I think, build, and execute across brand, operations, production, and AI-supported workflows.</p>
+        <div class="card-grid card-grid-2">
+          <article class="card work-card accent-chartreuse" id="work-babes-bellies">
+            <p class="work-category">Brand + Business Build</p>
+            <h3>Babes &amp; Bellies</h3>
+            <p>Helped shape a maternity experience brand through service packaging, customer experience, marketing, content, and bookable offers.</p>
+            <a class="card-cta" href="#work-babes-bellies" aria-label="View details about Babes and Bellies">View details <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card work-card accent-blue" id="work-uber-via">
+            <p class="work-category">Operations Foundation</p>
+            <h3>Uber + Via</h3>
+            <p>Built operational discipline through onboarding, workflow support, coordination, and people-centered systems.</p>
+            <a class="card-cta" href="#work-uber-via" aria-label="View details about Uber and Via">View details <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card work-card accent-lavender" id="work-tunnel-media">
+            <p class="work-category">Production + Talent Management</p>
+            <h3>Tunnel Media Group</h3>
+            <p>Supported production and talent-facing projects across team building, client communication, creative logistics, and execution.</p>
+            <a class="card-cta" href="#work-tunnel-media" aria-label="View details about Tunnel Media Group">View details <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card work-card accent-taupe" id="work-ai-build-mode">
+            <p class="work-category">Current Experiments</p>
+            <h3>AI Build Mode</h3>
+            <p>Using Cursor and AI-native tools to build websites, workflows, content systems, and digital experiences.</p>
+            <a class="card-cta" href="#work-ai-build-mode" aria-label="View details about AI Build Mode">View details <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6: PLAYGROUND ============ -->
+    <section class="section playground reveal" id="playground" aria-labelledby="playground-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-lavender" aria-hidden="true"></span> STATION 06 · OFF THE MAP</p>
+        <h2 id="playground-heading">Playground.</h2>
+        <p class="section-intro">A space for experiments, prototypes, AI builds, visual ideas, and creative systems I&rsquo;m testing in public.</p>
+        <div class="card-grid card-grid-3">
+          <article class="card playground-card accent-blue">
+            <p class="experiment-badge">EXPERIMENT · IN PROGRESS</p>
+            <h3>Website Experiments</h3>
+            <p>Trying layouts, interactions, and ideas in the open &mdash; not polished case studies, just live curiosity.</p>
+          </article>
+          <article class="card playground-card accent-chartreuse">
+            <p class="experiment-badge">EXPERIMENT · IN PROGRESS</p>
+            <h3>Workflow Tools</h3>
+            <p>Small AI-supported tools and systems that make creative and operational work run smoother.</p>
+          </article>
+          <article class="card playground-card accent-lavender">
+            <p class="experiment-badge">EXPERIMENT · IN PROGRESS</p>
+            <h3>Creative AI Tests</h3>
+            <p>Prototypes and visual ideas built with AI-native tools &mdash; testing what&rsquo;s useful, keeping what works.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 7: RESUME + RECEIPTS ============ -->
+    <section class="section resume reveal" id="resume" aria-labelledby="resume-heading">
+      <div class="section-inner">
+        <div class="resume-panel">
+          <p class="resume-eyebrow"><span class="ticker-arrow" aria-hidden="true">&rarr;</span> EXPRESS SERVICE · NO LOCAL STOPS</p>
+          <h2 id="resume-heading">Resume + Receipts</h2>
+          <p class="resume-intro">Short on time? This is the direct route: resume, proof of work, and contact info in one stop.</p>
+          <div class="resume-actions">
+            <a class="btn btn-chartreuse" href="assets/resume.pdf" download aria-label="Download Arielle Stevenson's resume as a PDF">Download Resume</a>
+            <a class="btn btn-blue" href="https://www.linkedin.com/in/ariellestevenson" target="_blank" rel="noopener noreferrer" aria-label="View Arielle Stevenson's LinkedIn profile, opens in a new tab">View LinkedIn</a>
+            <a class="btn btn-outline-cream" href="mailto:hello@ariellestevenson.com" aria-label="Send an email to Arielle Stevenson">Email Me</a>
+          </div>
+          <ul class="proof-list" aria-label="Proof of work">
+            <li>Built brand and marketing foundations for Babes &amp; Bellies</li>
+            <li>Developed operations experience at Uber and Via</li>
+            <li>Spearheaded production and talent-facing work at Tunnel Media Group</li>
+            <li>Building AI-supported websites, workflows, and content systems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 8: CONTACT ============ -->
+    <section class="section contact reveal" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <p class="section-eyebrow"><span class="dot dot-chartreuse" aria-hidden="true"></span> FINAL STOP · CONTACT</p>
+        <h2 id="contact-heading">Next stop: let&rsquo;s connect.</h2>
+        <p class="section-intro">If you&rsquo;re looking for someone who can bring creativity, structure, and curiosity into the same room, I&rsquo;d love to connect.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:hello@ariellestevenson.com">hello@ariellestevenson.com</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/ariellestevenson" target="_blank" rel="noopener noreferrer" aria-label="Arielle Stevenson on LinkedIn, opens in a new tab">linkedin.com/in/ariellestevenson</a>
+          </li>
+          <li>
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Brooklyn, NY</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Arielle Stevenson</p>
+        <p class="footer-role">Creative Operator &amp; Builder</p>
+        <p class="footer-location">Brooklyn, NY</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#work">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact Me</a>
+      </nav>
+    </div>
+    <p class="footer-note">Last train never leaves. &copy; 2026 Arielle Stevenson.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
