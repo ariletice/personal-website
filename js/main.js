@@ -1,5 +1,5 @@
 /* Arielle Stevenson — Transit Portfolio
-   Hero animation trigger, station tooltips, scroll reveals. */
+   Video hero controls and scroll reveals. */
 
 (function () {
   "use strict";
@@ -7,118 +7,51 @@
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ------------------------------------------------------------------
-     1. Hero line draw-in
-     The .animate class starts the CSS draw sequence. Skipped entirely
-     for reduced-motion users (lines render fully drawn).
+     1. Video hero: pause/play toggle, reduced-motion, autoplay fallback
   ------------------------------------------------------------------ */
-  var heroVisual = document.getElementById("hero-visual");
+  var video = document.getElementById("hero-video");
+  var toggle = document.getElementById("video-toggle");
+  var videoHero = video ? video.closest(".video-hero") : null;
 
-  if (heroVisual && !prefersReducedMotion.matches) {
-    // Add on the next frame so initial styles are committed first.
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        heroVisual.classList.add("animate");
-      });
-    });
+  function setPausedState(paused) {
+    if (!videoHero || !toggle) return;
+    videoHero.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
   }
 
-  /* ------------------------------------------------------------------
-     2. Station tooltips (hover + keyboard focus + tap)
-  ------------------------------------------------------------------ */
-  var tooltip = document.getElementById("hero-tooltip");
-  var tooltipTitle = tooltip ? tooltip.querySelector(".tooltip-title") : null;
-  var tooltipCopy = tooltip ? tooltip.querySelector(".tooltip-copy") : null;
-  var stopLinks = Array.prototype.slice.call(document.querySelectorAll(".stop-link"));
-  var activeStop = null;
-  // Track which stop got a first tap on touch devices (tap once = tooltip,
-  // tap again = follow the link).
-  var touchArmedStop = null;
-
-  function showTooltip(link) {
-    if (!tooltip || !heroVisual) return;
-
-    tooltipTitle.textContent = link.getAttribute("data-tip-title") || "";
-    tooltipCopy.textContent = link.getAttribute("data-tip-copy") || "";
-    tooltip.hidden = false;
-    activeStop = link;
-    link.setAttribute("aria-describedby", "hero-tooltip");
-
-    var dot = link.querySelector(".stop-dot");
-    var dotRect = (dot || link).getBoundingClientRect();
-    var containerRect = heroVisual.getBoundingClientRect();
-    var tipRect = tooltip.getBoundingClientRect();
-
-    var centerX = dotRect.left + dotRect.width / 2 - containerRect.left;
-    var left = centerX - tipRect.width / 2;
-    left = Math.max(8, Math.min(left, containerRect.width - tipRect.width - 8));
-
-    // Prefer above the stop; flip below if there isn't room.
-    var top = dotRect.top - containerRect.top - tipRect.height - 16;
-    var below = top < 0;
-    if (below) {
-      top = dotRect.bottom - containerRect.top + 16;
-    }
-    tooltip.classList.toggle("tooltip-below", below);
-
-    tooltip.style.left = left + "px";
-    tooltip.style.top = top + "px";
-  }
-
-  function hideTooltip() {
-    if (!tooltip) return;
-    tooltip.hidden = true;
-    if (activeStop) {
-      activeStop.removeAttribute("aria-describedby");
-      activeStop = null;
-    }
-    touchArmedStop = null;
-  }
-
-  stopLinks.forEach(function (link) {
-    link.addEventListener("mouseenter", function () {
-      showTooltip(link);
-    });
-
-    link.addEventListener("mouseleave", function () {
-      if (touchArmedStop !== link) hideTooltip();
-    });
-
-    link.addEventListener("focus", function () {
-      showTooltip(link);
-    });
-
-    link.addEventListener("blur", function () {
-      hideTooltip();
-    });
-
-    // Touch: first tap reveals the tooltip, second tap navigates.
-    link.addEventListener("touchend", function (event) {
-      if (touchArmedStop !== link) {
-        event.preventDefault();
-        showTooltip(link);
-        touchArmedStop = link;
+  if (video && toggle) {
+    if (prefersReducedMotion.matches) {
+      // Reduced motion: never autoplay; the poster frame shows instead.
+      video.removeAttribute("autoplay");
+      video.pause();
+      setPausedState(true);
+    } else {
+      // Some browsers ignore the muted attribute for autoplay unless the
+      // property is also set; others (e.g. iOS Low Power Mode) block
+      // autoplay entirely — fall back to the paused/poster state.
+      video.muted = true;
+      var playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(function () {
+          setPausedState(true);
+        });
       }
-      // Second tap: let the default anchor navigation happen.
-    });
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") hideTooltip();
-  });
-
-  // Tap anywhere else dismisses a touch-opened tooltip.
-  document.addEventListener("touchstart", function (event) {
-    if (touchArmedStop && !touchArmedStop.contains(event.target)) {
-      hideTooltip();
     }
-  });
 
-  window.addEventListener("resize", function () {
-    if (activeStop) showTooltip(activeStop);
-  });
+    toggle.addEventListener("click", function () {
+      if (video.paused) {
+        video.play();
+        setPausedState(false);
+      } else {
+        video.pause();
+        setPausedState(true);
+      }
+    });
+  }
 
   /* ------------------------------------------------------------------
-     3. Scroll reveals for below-the-fold sections
+     2. Scroll reveals for below-the-fold sections
   ------------------------------------------------------------------ */
   var revealTargets = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
 

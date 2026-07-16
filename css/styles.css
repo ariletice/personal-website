@@ -119,16 +119,6 @@ img, svg {
   transform: translateY(0);
 }
 
-.btn-primary {
-  background: var(--cocoa);
-  color: var(--cream);
-}
-
-.btn-primary:hover {
-  background: var(--blue);
-  color: var(--cocoa);
-}
-
 .btn-chartreuse {
   background: var(--chartreuse);
   color: var(--cocoa);
@@ -267,212 +257,77 @@ img, svg {
   padding: 4.5rem 1.5rem 4rem;
 }
 
-.hero-copy {
-  max-width: 720px;
+/* screen-reader-only content */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.hero-eyebrow {
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  letter-spacing: 0.24em;
-  color: var(--taupe);
-  font-weight: 600;
-  margin-bottom: 1.4rem;
-}
-
-.hero h1 {
-  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
-  font-weight: 700;
-  margin-bottom: 1.2rem;
-}
-
-.hero-heading-accent {
-  color: var(--blue);
-}
-
-.hero-support {
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-  color: var(--taupe);
-  max-width: 640px;
-  margin-bottom: 2rem;
-}
-
-/* ---------- Transit diagram ---------- */
-.hero-visual {
+/* ---------- Video hero ---------- */
+.video-hero {
   position: relative;
-  margin-top: 3.5rem;
-}
-
-.transit-map {
-  width: 100%;
-  height: auto;
-}
-
-.transit-map-mobile {
-  display: none;
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-.line-caption {
-  font-family: var(--font-heading);
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  font-weight: 600;
-}
-
-.line-caption-taupe { fill: var(--taupe); }
-.line-caption-blue { fill: var(--blue); }
-
-.route-path {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.scenic-path {
-  stroke: var(--taupe);
-  stroke-width: 6;
-}
-
-.express-path {
-  stroke: var(--blue);
-  stroke-width: 8;
-}
-
-.transfer-line {
-  stroke: var(--chartreuse);
-  stroke-width: 3;
-  stroke-dasharray: 3 9;
-  stroke-linecap: round;
-}
-
-.interchange-ticks circle {
-  fill: var(--lavender);
-}
-
-/* stops */
-.stop-link {
-  cursor: pointer;
-  text-decoration: none;
-  outline: none;
-}
-
-.stop-hit {
-  fill: transparent;
-}
-
-.stop-dot {
-  fill: var(--cream);
-  stroke: var(--taupe);
-  stroke-width: 5;
-  transition: fill 0.15s ease, stroke 0.15s ease;
-}
-
-.stop-dot-express {
-  stroke: var(--blue);
-}
-
-.stop-dot-transfer {
-  fill: var(--chartreuse);
-  stroke: var(--cocoa);
-}
-
-.stop-link:hover .stop-dot,
-.stop-link:focus-visible .stop-dot {
-  fill: var(--lavender);
-  stroke: var(--cocoa);
-}
-
-.stop-link:hover .stop-dot-transfer,
-.stop-link:focus-visible .stop-dot-transfer {
-  fill: var(--chartreuse);
-  stroke: var(--cocoa);
-}
-
-.stop-link:focus-visible .stop-dot {
-  stroke: var(--blue);
-  stroke-width: 7;
-}
-
-.stop-label {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 600;
-  fill: var(--cocoa);
-}
-
-.stop-label-express {
-  fill: var(--blue);
-}
-
-.stop-label-transfer {
-  fill: var(--cocoa);
-}
-
-.transfer-badge {
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  fill: var(--taupe);
-}
-
-.stop-link:hover .stop-label,
-.stop-link:focus-visible .stop-label {
-  text-decoration: underline;
-}
-
-/* pulse ring on the transfer stop */
-.pulse-ring {
-  fill: none;
-  stroke: var(--chartreuse);
-  stroke-width: 3;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-/* ---------- Tooltip card ---------- */
-.tooltip-card {
-  position: absolute;
-  z-index: 20;
-  max-width: 280px;
-  background: var(--cocoa);
-  color: var(--cream);
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--taupe-soft);
   box-shadow: var(--shadow-lift);
-  pointer-events: none;
-}
-
-.tooltip-card::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -7px;
-  transform: translateX(-50%) rotate(45deg);
-  width: 14px;
-  height: 14px;
   background: var(--cocoa);
 }
 
-.tooltip-card.tooltip-below::after {
-  bottom: auto;
-  top: -7px;
+.video-hero video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 80vh;
+  object-fit: cover;
 }
 
-.tooltip-title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  color: var(--chartreuse);
-  margin: 0 0 0.25rem;
+.video-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  background: rgba(36, 28, 24, 0.75);
+  color: var(--cream);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.tooltip-copy {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin: 0;
+.video-toggle:hover {
+  background: var(--cocoa);
+  transform: scale(1.06);
+}
+
+.video-toggle:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* show pause icon while playing, play icon while paused */
+.video-toggle .video-toggle-play {
+  display: none;
+}
+
+.video-hero.is-paused .video-toggle-play {
+  display: block;
+}
+
+.video-hero.is-paused .video-toggle-pause {
+  display: none;
 }
 
 /* ==========================================================================
@@ -1147,91 +1002,6 @@ img, svg {
   padding-top: 1.2rem;
 }
 
-/* ==========================================================================
-   Animations: line draw + stop stagger + pulse
-   ========================================================================== */
-@media (prefers-reduced-motion: no-preference) {
-  /* draw the routes in once the page loads (class added by JS) */
-  .hero-visual.animate .scenic-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw-line 1.6s ease-out forwards;
-  }
-
-  .hero-visual.animate .express-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw-line 1.1s ease-out forwards;
-    animation-delay: 1.5s;
-  }
-
-  .hero-visual.animate .transfer-line {
-    opacity: 0;
-    animation: fade-in 0.6s ease-out forwards;
-    animation-delay: 2.6s;
-  }
-
-  .hero-visual.animate .interchange-ticks circle {
-    opacity: 0;
-    animation: fade-in 0.5s ease-out forwards;
-    animation-delay: 2.5s;
-  }
-
-  .hero-visual.animate .stop-link {
-    opacity: 0;
-    animation: stop-in 0.5s ease-out forwards;
-    animation-delay: calc(0.55s + var(--stagger) * 0.22s);
-  }
-
-  .hero-visual.animate .pulse-ring {
-    animation:
-      stop-in 0.5s ease-out forwards,
-      pulse 2.2s ease-out 3s infinite;
-    animation-delay: calc(0.55s + var(--stagger, 5) * 0.22s), 3s;
-  }
-
-  /* pulse keeps running after intro for non-animated fallback too */
-  .hero-visual:not(.animate) .pulse-ring {
-    animation: pulse 2.2s ease-out infinite;
-  }
-}
-
-@keyframes draw-line {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes fade-in {
-  to { opacity: 1; }
-}
-
-@keyframes stop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-    transform-origin: center;
-    transform-box: fill-box;
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  70% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
 /* ---------- Reduced motion: everything static & readable ---------- */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -1241,17 +1011,20 @@ img, svg {
   }
 
   .ticker::before,
-  .ticker-arrow,
-  .pulse-ring {
+  .ticker-arrow {
     animation: none !important;
-  }
-
-  .pulse-ring {
-    display: none;
   }
 
   .ticker:hover .ticker-track {
     animation: none;
+  }
+
+  .video-toggle {
+    transition: none;
+  }
+
+  .video-toggle:hover {
+    transform: none;
   }
 
   .btn,
@@ -1326,24 +1099,20 @@ img, svg {
   }
 
   .hero-inner {
-    padding: 3rem 1.25rem 3rem;
+    padding: 2rem 1.25rem 3rem;
   }
 
-  .transit-map-desktop {
-    display: none;
+  /* taller crop so the video fills narrow screens */
+  .video-hero video {
+    aspect-ratio: 4 / 5;
+    max-height: 60vh;
   }
 
-  .transit-map-mobile {
-    display: block;
-  }
-
-  .stop-label {
-    font-size: 15px;
-  }
-
-  .transit-map-mobile .line-caption {
-    font-size: 11px;
-    letter-spacing: 0.14em;
+  .video-toggle {
+    width: 44px;
+    height: 44px;
+    right: 12px;
+    bottom: 12px;
   }
 
   .section-inner {
