@@ -147,10 +147,11 @@ img, svg {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 242, 232, 0.92);
+  background: #0a0a0a;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--taupe-soft);
+  border-bottom: 1px solid rgba(247, 242, 232, 0.12);
+  color: var(--cream);
 }
 
 .navbar-inner {
@@ -170,6 +171,7 @@ img, svg {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  color: var(--cream);
 }
 
 .brand-name {
@@ -177,12 +179,13 @@ img, svg {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.08em;
+  color: var(--cream);
 }
 
 .brand-subtitle {
   font-size: 0.68rem;
   letter-spacing: 0.22em;
-  color: var(--taupe);
+  color: rgba(247, 242, 232, 0.7);
   font-weight: 500;
 }
 
@@ -204,20 +207,21 @@ img, svg {
   font-size: 0.95rem;
   text-decoration: none;
   padding: 0.35rem 0.15rem;
+  color: var(--cream);
   border-bottom: 2px solid transparent;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .nav-links a:hover {
   border-bottom-color: var(--blue);
-  color: var(--taupe);
+  color: rgba(247, 242, 232, 0.85);
 }
 
 .nav-location {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: var(--taupe);
-  border: 1px solid var(--taupe-soft);
+  color: rgba(247, 242, 232, 0.65);
+  border: 1px solid rgba(247, 242, 232, 0.2);
   border-radius: 999px;
   padding: 0.3rem 0.75rem;
   white-space: nowrap;
