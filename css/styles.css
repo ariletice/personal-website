@@ -229,32 +229,13 @@ img, svg {
 .hero {
   position: relative;
   overflow: hidden;
-  background-image:
-    repeating-linear-gradient(to right, var(--taupe-faint) 0, var(--taupe-faint) 1px, transparent 1px, transparent 56px),
-    repeating-linear-gradient(to bottom, var(--taupe-faint) 0, var(--taupe-faint) 1px, transparent 1px, transparent 56px),
-    radial-gradient(circle at 12% 20%, rgba(94, 76, 60, 0.05) 0, transparent 30%),
-    radial-gradient(circle at 85% 70%, rgba(94, 76, 60, 0.05) 0, transparent 30%);
-}
-
-/* faint abstract transit details in the backdrop */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(35deg, transparent 49.7%, var(--taupe-faint) 49.7%, var(--taupe-faint) 50.3%, transparent 50.3%),
-    linear-gradient(-20deg, transparent 49.8%, var(--taupe-faint) 49.8%, var(--taupe-faint) 50.2%, transparent 50.2%);
-  background-size: 620px 620px, 840px 840px;
-  background-repeat: repeat;
-  opacity: 0.7;
+  background: #000;
 }
 
 .hero-inner {
   position: relative;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 4.5rem 1.5rem 4rem;
+  margin: 0;
+  padding: 0;
 }
 
 /* screen-reader-only content */
@@ -273,19 +254,19 @@ img, svg {
 /* ---------- Video hero ---------- */
 .video-hero {
   position: relative;
-  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--taupe-soft);
-  box-shadow: var(--shadow-lift);
-  background: var(--cocoa);
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background: #000;
 }
 
 .video-hero video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 80vh;
+  height: 85vh;
   object-fit: cover;
+  object-position: center center;
 }
 
 .video-toggle {
@@ -334,7 +315,9 @@ img, svg {
    Hiring Manager Express ticker
    ========================================================================== */
 .ticker-wrap {
-  margin-top: 3rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2rem;
+  max-width: var(--max-width);
 }
 
 .ticker {
@@ -430,7 +413,7 @@ img, svg {
 .ticker-support {
   margin: 0.7rem 0.25rem 0;
   font-size: 0.85rem;
-  color: var(--taupe);
+  color: rgba(247, 242, 232, 0.65);
 }
 
 /* ==========================================================================
@@ -1099,13 +1082,16 @@ img, svg {
   }
 
   .hero-inner {
-    padding: 2rem 1.25rem 3rem;
+    padding: 0;
   }
 
-  /* taller crop so the video fills narrow screens */
   .video-hero video {
-    aspect-ratio: 4 / 5;
-    max-height: 60vh;
+    height: 70vh;
+    object-position: center 42%;
+  }
+
+  .ticker-wrap {
+    padding: 1.25rem 1.25rem 1.75rem;
   }
 
   .video-toggle {
