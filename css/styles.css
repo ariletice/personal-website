@@ -51,6 +51,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1, h2, h3 {
@@ -1129,6 +1130,11 @@ img, svg {
     padding: 0;
   }
 
+  .hero-video,
+  .hero-subway {
+    object-position: center 46%;
+  }
+
   .hero-video {
     animation-name: hero-train-pass-mobile;
   }
@@ -1141,6 +1147,15 @@ img, svg {
     to {
       transform: translate3d(-1.25%, 0, 0);
     }
+  }
+
+  .hero-copy {
+    top: 24%;
+    width: min(56%, 280px);
+  }
+
+  .hero-headline {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 
   .ticker-wrap {
