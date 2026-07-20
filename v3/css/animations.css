@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Animations — keyframes + prefers-reduced-motion overrides
+   ========================================================================== */
+
+@keyframes pulse-ring {
+  0% { stroke-width: 6; opacity: 0.55; r: 15; }
+  70% { stroke-width: 1; opacity: 0; r: 26; }
+  100% { stroke-width: 1; opacity: 0; r: 26; }
+}
+
+@keyframes ticker-shimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 220% 0%; }
+}
+
+@keyframes ticker-arrow-pulse {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(4px); opacity: 0.65; }
+}
+
+@keyframes ticker-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-8%); }
+}
+
+@keyframes scroll-hint-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* --- Reduced motion: disable non-essential movement site-wide --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scenic-path,
+  .express-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .transfer-line,
+  .interchange-ticks circle,
+  .stop-node,
+  .endpoint-node {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-visual.is-drawn .stop-node.is-transfer .pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .ticker-icon,
+  .ticker::before,
+  .ticker-marquee-track,
+  .transit-scroll-hint svg {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

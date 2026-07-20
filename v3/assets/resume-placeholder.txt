@@ -1,0 +1,6 @@
+Drop your real resume file here as "resume.pdf" (same folder as this file).
+
+The "Download Resume" button in the Resume + Receipts section links to:
+  assets/resume.pdf
+
+Once you add that file, the button will work as-is — no code changes needed.

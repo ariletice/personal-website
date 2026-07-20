@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Responsive overrides (mobile-first base lives in the other files)
+   ========================================================================== */
+
+/* Show the "swipe" hint once the transit diagram is likely to become
+   horizontally scrollable — i.e. once the container is narrower than the
+   diagram's min-width (see .transit-map in hero.css). This threshold is
+   intentionally a little under 768px, where padding start to eat into the
+   720px minimum. */
+@media (max-width: 780px) {
+  .transit-scroll-hint {
+    display: flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar-right {
+    gap: var(--space-4);
+  }
+  .nav-location {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar-inner {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+  .nav-links {
+    gap: var(--space-4);
+    font-size: 0.8125rem;
+  }
+
+  .hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+  .hero-support {
+    font-size: 1rem;
+  }
+
+  .ticker {
+    flex-wrap: wrap;
+    padding: var(--space-4);
+  }
+  .ticker-text {
+    font-size: 0.9rem;
+  }
+
+  .timeline::before {
+    left: 23px;
+  }
+  .timeline-stop {
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-4);
+  }
+  .timeline-marker {
+    width: 48px;
+    height: 48px;
+    font-size: 0.875rem;
+  }
+  .timeline-content {
+    padding: var(--space-5);
+  }
+
+  .resume-panel {
+    padding: var(--space-6);
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 0.9rem;
+  }
+  .brand-subtitle {
+    font-size: 0.625rem;
+  }
+  .nav-links {
+    gap: var(--space-3);
+  }
+  .btn {
+    padding: 0.8rem 1.3rem;
+    font-size: 0.8125rem;
+  }
+  .card {
+    padding: var(--space-5);
+  }
+  .resume-actions {
+    flex-direction: column;
+  }
+  .resume-actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+  .contact-list {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

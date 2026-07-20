@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Hero — grid backdrop + two-line SVG transit diagram
+   ========================================================================== */
+
+.hero {
+  overflow: hidden;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.hero-copy {
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  color: var(--color-taupe);
+}
+
+.hero-copy h1 {
+  margin-bottom: var(--space-5);
+}
+
+.hero-heading-accent {
+  color: var(--color-throughline);
+}
+
+.hero-support {
+  font-size: var(--fs-body-lg);
+  color: var(--color-taupe);
+  max-width: 620px;
+  margin-bottom: var(--space-6);
+}
+
+/* --- Transit diagram --- */
+.hero-visual {
+  position: relative;
+}
+
+.transit-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  border-radius: var(--radius-lg);
+}
+
+.transit-map {
+  width: 100%;
+  height: auto;
+  min-width: 720px;
+  display: block;
+}
+
+.line-caption {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.line-caption-taupe { fill: var(--color-taupe); }
+.line-caption-blue { fill: var(--color-throughline); }
+
+.route-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scenic-path {
+  stroke: var(--color-scenic);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-scenic) var(--ease-out);
+}
+.express-path {
+  stroke: var(--color-throughline);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-express) var(--ease-out);
+}
+.hero-visual.is-scenic-drawing .scenic-path,
+.hero-visual.is-express-drawing .express-path {
+  stroke-dashoffset: 0;
+}
+
+.transfer-line {
+  stroke: var(--color-highlight);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-standard);
+}
+.hero-visual.is-express-drawing .transfer-line {
+  opacity: 0.8;
+}
+
+.interchange-ticks circle {
+  fill: var(--color-lavender);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.hero-visual.is-express-drawing .interchange-ticks circle {
+  opacity: 0.9;
+}
+
+.stops a,
+.throughline-nodes a {
+  cursor: pointer;
+}
+
+.stop-node,
+.endpoint-node {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
+  transition-delay: calc(var(--stagger, 0) * 110ms);
+}
+.hero-visual.is-express-drawing .stop-node,
+.hero-visual.is-express-drawing .endpoint-node {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stop-circle {
+  fill: var(--color-card-bg);
+  stroke: var(--color-scenic);
+  stroke-width: 2.5;
+}
+.stop-number {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-taupe);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.stop-label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--color-ink);
+  text-anchor: middle;
+}
+
+.stop-node.is-transfer .stop-circle {
+  fill: var(--color-highlight);
+  stroke: var(--color-highlight);
+}
+.stop-node.is-transfer .stop-number {
+  fill: var(--color-ink);
+}
+.stop-node.is-transfer .stop-label {
+  font-weight: 700;
+}
+
+.pulse-ring {
+  fill: none;
+  stroke: var(--color-highlight);
+  opacity: 0;
+}
+.hero-visual.is-drawn .stop-node.is-transfer .pulse-ring {
+  animation: pulse-ring 2.6s var(--ease-standard) infinite;
+}
+
+.endpoint-circle {
+  fill: var(--color-throughline);
+  stroke: var(--color-bg);
+  stroke-width: 3;
+}
+.endpoint-label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--color-ink);
+}
+
+.transit-scroll-hint {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-taupe);
+}
+.transit-scroll-hint svg {
+  animation: scroll-hint-nudge 1.8s var(--ease-standard) infinite;
+}
