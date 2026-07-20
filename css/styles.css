@@ -539,10 +539,6 @@ img, svg {
   gap: 1.4rem;
 }
 
-.card-grid-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
 .card-grid-2 {
   grid-template-columns: repeat(2, 1fr);
 }
@@ -1064,21 +1060,6 @@ img, svg {
 }
 
 /* ==========================================================================
-   Playground
-   ========================================================================== */
-.experiment-badge {
-  font-family: var(--font-heading);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--lavender);
-  margin: 0.4rem 0 0;
-}
-
-.playground-card.accent-blue .experiment-badge { color: var(--blue); }
-.playground-card.accent-chartreuse .experiment-badge { color: var(--taupe); }
-
-/* ==========================================================================
    Resume + Receipts (LED panel)
    ========================================================================== */
 .resume .section-inner {
@@ -1341,9 +1322,6 @@ img, svg {
     }
   }
 
-  .card-grid-3 {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (max-width: 768px) {
@@ -1436,7 +1414,6 @@ img, svg {
     padding: 3.5rem 1.25rem;
   }
 
-  .card-grid-3,
   .card-grid-2 {
     grid-template-columns: 1fr;
   }
