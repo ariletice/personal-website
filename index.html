@@ -301,26 +301,69 @@
       </div>
     </section>
 
-    <!-- ============ SECTION 8: CONTACT ============ -->
+    <!-- ============ CONTACT ============ -->
     <section class="section contact reveal" id="contact" aria-labelledby="contact-heading">
-      <div class="section-inner">
-        <p class="section-eyebrow"><span class="dot dot-chartreuse" aria-hidden="true"></span> FINAL STOP · CONTACT</p>
-        <h2 id="contact-heading">Next stop: let&rsquo;s connect.</h2>
-        <p class="section-intro">If you&rsquo;re looking for someone who can bring creativity, structure, and curiosity into the same room, I&rsquo;d love to connect.</p>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">Email</span>
-            <a href="mailto:hello@ariellestevenson.com">hello@ariellestevenson.com</a>
-          </li>
-          <li>
-            <span class="contact-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/ariellestevenson" target="_blank" rel="noopener noreferrer" aria-label="Arielle Stevenson on LinkedIn, opens in a new tab">linkedin.com/in/ariellestevenson</a>
-          </li>
-          <li>
-            <span class="contact-label">Location</span>
-            <span class="contact-value">Brooklyn, NY</span>
-          </li>
-        </ul>
+      <div class="section-inner contact-inner">
+        <div class="contact-intro">
+          <p class="contact-label">CONTACT</p>
+          <h2 id="contact-heading">Let’s build something together.</h2>
+          <p class="contact-support">Have a role, project, or idea in mind? Send me a note.</p>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="contact-field">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              maxlength="120"
+              placeholder="Your name"
+            />
+            <p class="contact-field-error" id="contact-name-error" hidden></p>
+          </div>
+
+          <div class="contact-field">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              placeholder="you@example.com"
+            />
+            <p class="contact-field-error" id="contact-email-error" hidden></p>
+          </div>
+
+          <div class="contact-field">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              required
+              maxlength="5000"
+              rows="6"
+              placeholder="Tell me a little about what you’re working on."
+            ></textarea>
+            <p class="contact-field-error" id="contact-message-error" hidden></p>
+          </div>
+
+          <button type="submit" class="contact-submit" id="contact-submit">
+            Send Message
+          </button>
+
+          <div
+            class="contact-status"
+            id="contact-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </form>
       </div>
     </section>
   </main>
