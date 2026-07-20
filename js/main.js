@@ -1,10 +1,11 @@
 /* Arielle Stevenson — Transit Portfolio
-   Scroll reveals for below-the-fold sections. */
+   Scroll reveals + experience accordion. */
 
 (function () {
   "use strict";
 
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mobileQuery = window.matchMedia("(max-width: 768px)");
 
   var revealTargets = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
 
@@ -29,4 +30,41 @@
       observer.observe(el);
     });
   }
+
+  /* ---------- Experience accordion ---------- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".exp-node"));
+
+  function setNodeOpen(node, open) {
+    var toggle = node.querySelector(".exp-toggle");
+    var details = node.querySelector(".exp-details");
+    if (!toggle || !details) return;
+
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      details.removeAttribute("hidden");
+      node.classList.add("is-open");
+    } else {
+      details.setAttribute("hidden", "");
+      node.classList.remove("is-open");
+    }
+  }
+
+  function closeOtherNodes(except) {
+    nodes.forEach(function (node) {
+      if (node !== except) setNodeOpen(node, false);
+    });
+  }
+
+  nodes.forEach(function (node) {
+    var toggle = node.querySelector(".exp-toggle");
+    if (!toggle) return;
+
+    toggle.addEventListener("click", function () {
+      var willOpen = toggle.getAttribute("aria-expanded") !== "true";
+      if (willOpen && mobileQuery.matches) {
+        closeOtherNodes(node);
+      }
+      setNodeOpen(node, willOpen);
+    });
+  });
 })();

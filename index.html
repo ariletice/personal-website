@@ -92,73 +92,187 @@
       </div>
     </section>
 
-    <!-- ============ SECTION 2: JOURNEY / SCENIC ROUTE ============ -->
-    <section class="section journey reveal" id="journey" aria-labelledby="journey-heading">
+    <!-- ============ SECTION 2: EXPERIENCE ============ -->
+    <section class="section experience reveal" id="experience" aria-labelledby="experience-heading">
       <div class="section-inner">
-        <p class="section-eyebrow"><span class="dot dot-taupe" aria-hidden="true"></span> STATION 02 · THE JOURNEY</p>
-        <h2 id="journey-heading">The scenic route.</h2>
-        <p class="section-intro">Six stops. One nonlinear path. Every stop built a skill the next one needed.</p>
+        <p class="experience-label">EXPERIENCE</p>
+        <h2 id="experience-heading">Experience in Motion</h2>
+        <p class="experience-intro">My work spans AI, talent, production, entrepreneurship, and operations. Each experience added a new layer to how I build.</p>
 
-        <ol class="timeline">
-          <li class="timeline-stop" id="stop-01">
-            <div class="timeline-marker" aria-hidden="true"><span>01</span></div>
-            <div class="timeline-body">
-              <h3>Entrepreneurship</h3>
-              <p>At Babes &amp; Bellies, a maternity experience brand, I helped build the business from the ground up &mdash; shaping the brand, services, customer experience, and marketing foundation.</p>
-              <ul class="tags" aria-label="Skills">
-                <li>Brand Building</li><li>Customer Experience</li><li>Services</li><li>Marketing</li>
+        <ol class="experience-line">
+          <!-- NODE 01 — PURSUIT -->
+          <li class="exp-node exp-node--pursuit" data-node="pursuit">
+            <span class="exp-marker" aria-hidden="true"></span>
+            <div class="exp-panel">
+              <button
+                type="button"
+                class="exp-toggle"
+                id="exp-toggle-pursuit"
+                aria-expanded="false"
+                aria-controls="exp-details-pursuit"
+              >
+                <span class="exp-toggle-text">
+                  <span class="exp-company">Pursuit</span>
+                  <span class="exp-role">AI-Native Program</span>
+                </span>
+                <span class="exp-badge">CURRENT LEARNING</span>
+                <span class="exp-chevron" aria-hidden="true"></span>
+              </button>
+              <p class="exp-summary">Building practical AI fluency through hands-on work in product thinking, prototyping, websites, workflows, and AI-assisted development.</p>
+              <ul class="exp-tools" aria-label="Tools">
+                <li>Cursor</li>
+                <li>Claude Code</li>
+                <li>VS Code</li>
+                <li>GitHub</li>
+                <li>Gemini</li>
+                <li>Google AI Studio</li>
+                <li>Figma</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
               </ul>
+              <div class="exp-details" id="exp-details-pursuit" role="region" aria-labelledby="exp-toggle-pursuit" hidden>
+                <ul class="exp-achievements">
+                  <li>Building websites and digital experiences through AI-assisted development.</li>
+                  <li>Learning how to move from an idea to a functional prototype using modern development workflows.</li>
+                  <li>Exploring how AI can improve creative production, operations, marketing, and decision-making.</li>
+                  <li>Developing this portfolio as an AI-native build rather than a static design exercise.</li>
+                </ul>
+              </div>
             </div>
           </li>
-          <li class="timeline-stop" id="stop-02">
-            <div class="timeline-marker" aria-hidden="true"><span>02</span></div>
-            <div class="timeline-body">
-              <h3>Business Building</h3>
-              <p>At Babes &amp; Bellies, I learned how to turn creative ideas into real business moves: packages, promotions, customer journeys, content, partnerships, and bookable experiences.</p>
-              <ul class="tags" aria-label="Skills">
-                <li>Offers</li><li>Campaigns</li><li>Content</li><li>Partnerships</li>
+
+          <!-- NODE 02 — TUNNEL MEDIA GROUP -->
+          <li class="exp-node exp-node--tunnel" data-node="tunnel">
+            <span class="exp-marker" aria-hidden="true"></span>
+            <div class="exp-panel">
+              <button
+                type="button"
+                class="exp-toggle"
+                id="exp-toggle-tunnel"
+                aria-expanded="false"
+                aria-controls="exp-details-tunnel"
+              >
+                <span class="exp-toggle-text">
+                  <span class="exp-company">Tunnel Media Group</span>
+                  <span class="exp-role">Lead Agent, Talent Manager &amp; Senior Producer</span>
+                </span>
+                <span class="exp-badge">ACTIVE</span>
+                <span class="exp-chevron" aria-hidden="true"></span>
+              </button>
+              <p class="exp-summary">Manage creative talent, client relationships, negotiations, production, and commercial opportunities across fashion, entertainment, editorial, and culture.</p>
+              <ul class="exp-tools" aria-label="Tools">
+                <li>Google Workspace</li>
+                <li>Slack</li>
+                <li>Workfront</li>
+                <li>Canva</li>
+                <li>Adobe Creative Suite</li>
+                <li>HubSpot</li>
               </ul>
+              <div class="exp-details" id="exp-details-tunnel" role="region" aria-labelledby="exp-toggle-tunnel" hidden>
+                <ul class="exp-achievements">
+                  <li>Manage a roster of 12+ stylists, photographers, makeup artists, and other creative talent.</li>
+                  <li>Negotiate contracts, rates, licensing, scopes, usage, timelines, and deliverables.</li>
+                  <li>Lead client communication and coordinate talent, brands, publications, budgets, production, and post-production.</li>
+                  <li>Develop opportunities across editorial, entertainment, commercial campaigns, partnerships, and brand placements.</li>
+                </ul>
+                <div class="exp-related">
+                  <p class="exp-related-label">Related foundation</p>
+                  <h3 class="exp-related-company">Harp Media &amp; Creatives</h3>
+                  <p class="exp-related-role">Talent Relations Manager</p>
+                  <span class="exp-badge exp-badge--muted">PREVIOUS</span>
+                  <p class="exp-related-desc">Built the relationship-management, client-service, and coordination foundation that now supports talent representation, production, and creative execution.</p>
+                </div>
+              </div>
             </div>
           </li>
-          <li class="timeline-stop" id="stop-03">
-            <div class="timeline-marker" aria-hidden="true"><span>03</span></div>
-            <div class="timeline-body">
-              <h3>Operations</h3>
-              <p>At Uber and Via, I started building my operations muscle &mdash; onboarding people, supporting daily workflows, coordinating details, and learning how systems keep people moving.</p>
-              <ul class="tags" aria-label="Skills">
-                <li>Operations</li><li>Onboarding</li><li>Workflow Support</li><li>Coordination</li>
+
+          <!-- NODE 03 — BABES & BELLIES -->
+          <li class="exp-node exp-node--babes" data-node="babes">
+            <span class="exp-marker" aria-hidden="true"></span>
+            <div class="exp-panel">
+              <button
+                type="button"
+                class="exp-toggle"
+                id="exp-toggle-babes"
+                aria-expanded="false"
+                aria-controls="exp-details-babes"
+              >
+                <span class="exp-toggle-text">
+                  <span class="exp-company">Babes &amp; Bellies</span>
+                  <span class="exp-role">Co-Founder &amp; Head of Marketing</span>
+                </span>
+                <span class="exp-badge">ACTIVE</span>
+                <span class="exp-chevron" aria-hidden="true"></span>
+              </button>
+              <p class="exp-summary">Built a maternity-experience business from the ground up across brand, services, customer experience, events, partnerships, marketing, and operations.</p>
+              <ul class="exp-tools" aria-label="Tools">
+                <li>Wix</li>
+                <li>Meta Ads Manager</li>
+                <li>Google Workspace</li>
+                <li>Mailchimp</li>
+                <li>Canva</li>
+                <li>ADP</li>
+                <li>Yelp Ads</li>
+                <li>Zapier</li>
               </ul>
+              <div class="exp-details" id="exp-details-babes" role="region" aria-labelledby="exp-toggle-babes" hidden>
+                <ul class="exp-achievements">
+                  <li>Built and marketed a service-based business across ultrasound, wellness, events, and keepsake experiences.</li>
+                  <li>Developed the brand, services, packages, customer journey, campaigns, promotions, and partnerships.</li>
+                  <li>Built email, advertising, booking, customer-retention, and operational workflows.</li>
+                  <li>Helped grow bookings through paid media, content, experiential marketing, events, and service expansion.</li>
+                  <li>Used automation to connect business tools and reduce repetitive operational work.</li>
+                </ul>
+              </div>
             </div>
           </li>
-          <li class="timeline-stop" id="stop-04">
-            <div class="timeline-marker" aria-hidden="true"><span>04</span></div>
-            <div class="timeline-body">
-              <h3>Production</h3>
-              <p>In production work, I grew into someone who could spearhead projects, build out teams, manage clients, and keep high-pressure creative work moving.</p>
-              <ul class="tags" aria-label="Skills">
-                <li>Production</li><li>Project Leadership</li><li>Client Management</li><li>Team Building</li>
+
+          <!-- NODE 04 — UBER + VIA -->
+          <li class="exp-node exp-node--ops" data-node="ops">
+            <span class="exp-marker" aria-hidden="true"></span>
+            <div class="exp-panel">
+              <button
+                type="button"
+                class="exp-toggle"
+                id="exp-toggle-ops"
+                aria-expanded="false"
+                aria-controls="exp-details-ops"
+              >
+                <span class="exp-toggle-text">
+                  <span class="exp-theme">Operations Foundation</span>
+                  <span class="exp-company">Uber + Via</span>
+                  <span class="exp-role">Operations</span>
+                </span>
+                <span class="exp-badge">FOUNDATION</span>
+                <span class="exp-chevron" aria-hidden="true"></span>
+              </button>
+              <p class="exp-summary">Built an operational foundation in high-volume onboarding, workflow coordination, CRM tracking, scheduling, process improvement, and cross-functional communication.</p>
+              <ul class="exp-tools" aria-label="Tools">
+                <li>Salesforce</li>
+                <li>Google Workspace</li>
+                <li>Excel</li>
+                <li>CRM Systems</li>
+                <li>Scheduling Tools</li>
+                <li>Acuity</li>
               </ul>
-            </div>
-          </li>
-          <li class="timeline-stop" id="stop-05">
-            <div class="timeline-marker" aria-hidden="true"><span>05</span></div>
-            <div class="timeline-body">
-              <h3>Talent Management</h3>
-              <p>In talent-facing work, I learned how to support creative talent through communication, logistics, client needs, approvals, and fast-moving execution.</p>
-              <ul class="tags" aria-label="Skills">
-                <li>Talent Management</li><li>Communication</li><li>Creative Logistics</li><li>Execution</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline-stop timeline-stop-transfer" id="stop-06">
-            <div class="timeline-marker timeline-marker-transfer" aria-hidden="true"><span>06</span></div>
-            <div class="timeline-body">
-              <p class="transfer-label">TRANSFER POINT</p>
-              <h3>AI Experimentation</h3>
-              <p>AI started as a practical experiment: I used it to strengthen Babes &amp; Bellies marketing and streamline my workflow as a talent manager and producer. That curiosity became the transfer point into a new era.</p>
-              <ul class="tags" aria-label="Skills">
-                <li>AI Tools</li><li>Workflow Systems</li><li>Marketing Support</li><li>Experimentation</li>
-              </ul>
+              <div class="exp-details" id="exp-details-ops" role="region" aria-labelledby="exp-toggle-ops" hidden>
+                <div class="exp-subentries">
+                  <div class="exp-subentry">
+                    <h3 class="exp-subentry-company">Uber</h3>
+                    <p>Supported high-volume driver onboarding, documentation, workflow coordination, issue resolution, and operational follow-through.</p>
+                  </div>
+                  <div class="exp-subentry">
+                    <h3 class="exp-subentry-company">Via</h3>
+                    <p>Managed onboarding and operational coordination across scheduling, documentation, communication, and CRM-based workflows.</p>
+                  </div>
+                </div>
+                <ul class="exp-achievements">
+                  <li>Coordinated people, documentation, scheduling, and internal workflows at scale.</li>
+                  <li>Maintained accurate CRM records and supported time-sensitive operational processes.</li>
+                  <li>Developed a strong foundation in process clarity, customer communication, and cross-functional execution.</li>
+                </ul>
+              </div>
             </div>
           </li>
         </ol>
