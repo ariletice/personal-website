@@ -978,42 +978,6 @@ img, svg {
 }
 
 /* ==========================================================================
-   Intersections
-   ========================================================================== */
-.intersections-grid {
-  position: relative;
-}
-
-/* subtle connecting lines behind the transfer-station cards */
-.intersections-grid::before {
-  content: "";
-  position: absolute;
-  inset: 12% 18%;
-  border: 2px dashed var(--taupe-soft);
-  border-radius: 24px;
-  pointer-events: none;
-}
-
-.intersection-card {
-  padding-top: 2.1rem;
-}
-
-.intersection-node {
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--lavender);
-}
-
-.intersection-card.accent-chartreuse .intersection-node { background: var(--chartreuse); }
-.intersection-card.accent-blue .intersection-node { background: var(--blue); }
-.intersection-card.accent-taupe .intersection-node { background: var(--taupe); }
-
-
-/* ==========================================================================
    Resume + Receipts (LED panel)
    ========================================================================== */
 .resume .section-inner {
@@ -1372,9 +1336,6 @@ img, svg {
     grid-template-columns: 1fr;
   }
 
-  .intersections-grid::before {
-    inset: 6% 30%;
-  }
 
   .experience .section-inner {
     padding-bottom: 3.25rem; /* ~52px */
