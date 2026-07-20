@@ -467,6 +467,72 @@ img, svg {
   transform: none;
 }
 
+/* ==========================================================================
+   About
+   ========================================================================== */
+.about {
+  border-top: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 12% 18%, rgba(89, 143, 253, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 88% 82%, rgba(243, 154, 184, 0.12), transparent 50%),
+    linear-gradient(165deg, #17132a 0%, #1a1633 45%, #12101f 100%);
+  color: #fff4e8;
+}
+
+.about-inner {
+  max-width: 42rem;
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.about-label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: rgba(216, 164, 255, 0.85);
+}
+
+.about h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff4e8;
+  max-width: 18ch;
+}
+
+.about-body {
+  margin: 0 0 2rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.7;
+  color: rgba(255, 244, 232, 0.82);
+  max-width: 38rem;
+}
+
+.about-closing {
+  position: relative;
+  margin: 0;
+  padding-top: 1.5rem;
+  max-width: 36rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+  line-height: 1.65;
+  font-weight: 500;
+  color: #fff4e8;
+}
+
+.about-closing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f39ab8, #8987ec);
+}
+
 /* ---------- Cards ---------- */
 .card-grid {
   display: grid;
@@ -1130,6 +1196,15 @@ img, svg {
     gap: 0.85rem;
     margin: 0 1.25rem 1.75rem;
     padding: 1.25rem;
+  }
+
+  .about-inner {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .about h2 {
+    max-width: none;
   }
 
   .connect-title {
