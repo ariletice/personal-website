@@ -635,7 +635,7 @@ img, svg {
   content: "";
   position: absolute;
   top: 1.1rem;
-  bottom: 1.1rem;
+  bottom: 0.95rem;
   left: 0.7rem;
   width: 2px;
   border-radius: 2px;
@@ -652,10 +652,6 @@ img, svg {
 .exp-node {
   position: relative;
   padding: 0 0 1.75rem 3.25rem;
-}
-
-.exp-node:last-child {
-  padding-bottom: 0;
 }
 
 .exp-marker {
@@ -718,6 +714,51 @@ img, svg {
 
 .exp-node.is-open .exp-marker::before {
   opacity: 0.7;
+}
+
+/* Open terminal — continuation, not a closed endpoint */
+.exp-terminus {
+  position: relative;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0 0 0.35rem;
+  list-style: none;
+  pointer-events: none;
+}
+
+.exp-terminus-ring {
+  position: absolute;
+  left: 0.13rem;
+  top: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 2px solid #5ed2d6;
+  background: transparent;
+  box-shadow: 0 0 0 3px rgba(94, 210, 214, 0.14);
+  z-index: 1;
+}
+
+.exp-terminus-ring::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: #5ed2d6;
+  opacity: 0.38;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exp-terminus-ring::before {
+    animation: exp-terminus-breathe 6.5s ease-in-out infinite;
+  }
+}
+
+@keyframes exp-terminus-breathe {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.48; }
 }
 
 .exp-panel {
@@ -1346,6 +1387,10 @@ img, svg {
     animation: none !important;
   }
 
+  .exp-terminus-ring::before {
+    animation: none !important;
+  }
+
   .exp-chevron,
   .exp-details {
     transition: none !important;
@@ -1518,6 +1563,16 @@ img, svg {
     left: 0.15rem;
     width: 0.8rem;
     height: 0.8rem;
+  }
+
+  .exp-terminus {
+    height: 2.35rem;
+  }
+
+  .exp-terminus-ring {
+    left: 0.03rem;
+    width: 1.05rem;
+    height: 1.05rem;
   }
 
   .exp-toggle {
