@@ -345,92 +345,70 @@ img, svg {
 }
 
 /* ==========================================================================
-   Hiring Manager Express ticker
+   LinkedIn connect callout
    ========================================================================== */
-.ticker-wrap {
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 2rem;
+.connect-panel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  box-sizing: border-box;
+  margin: 1.5rem auto 2rem;
+  padding: 1.25rem 1.5rem;
   max-width: var(--max-width);
-}
-
-.ticker {
-  display: block;
-  background: var(--cocoa);
+  width: calc(100% - 3rem);
+  background: #17132a;
+  border: 1px solid rgba(216, 164, 255, 0.35);
   border-radius: 12px;
-  padding: 1.1rem 1.4rem;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  border: 2px solid var(--cocoa);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  color: #fff4e8;
 }
 
-.ticker:hover {
-  border-color: var(--chartreuse);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
-}
-
-/* subtle LED shimmer sweep */
-.ticker::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(247, 242, 232, 0.07) 50%, transparent 70%);
-  background-size: 240% 100%;
-  animation: led-shimmer 7s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes led-shimmer {
-  from { background-position: 130% 0; }
-  to { background-position: -110% 0; }
-}
-
-.ticker-viewport {
-  display: block;
-  overflow: hidden;
+.connect-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  letter-spacing: 0.04em;
+  color: #fff4e8;
   white-space: nowrap;
 }
 
-.ticker-track {
+.connect-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #fff4e8;
+}
+
+.connect-btn {
   display: inline-flex;
-  gap: 4rem;
-  will-change: transform;
-}
-
-/* second copy hidden until the hover marquee needs it */
-.ticker-text + .ticker-text {
-  visibility: hidden;
-}
-
-.ticker:hover .ticker-track {
-  animation: marquee 16s linear infinite;
-}
-
-.ticker:hover .ticker-text + .ticker-text {
-  visibility: visible;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% - 4rem)); }
-}
-
-.ticker-text {
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  background: #f39ab8;
+  color: #17132a;
   font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
-  letter-spacing: 0.06em;
-  color: var(--cream);
-  flex-shrink: 0;
-}
-
-.ticker-highlight {
-  color: var(--chartreuse);
   font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+.connect-btn:hover {
+  background: #f7b0c7;
+  transform: translateY(-1px);
+}
+
+.connect-btn:focus-visible {
+  outline: 2px solid #fff4e8;
+  outline-offset: 3px;
+}
+
+/* Shared accent arrow (resume eyebrow) */
 .ticker-arrow {
   color: var(--blue);
   display: inline-block;
@@ -441,12 +419,6 @@ img, svg {
 @keyframes arrow-pulse {
   0%, 100% { opacity: 1; transform: translateX(0); }
   50% { opacity: 0.55; transform: translateX(4px); }
-}
-
-.ticker-support {
-  margin: 0.7rem 0.25rem 0;
-  font-size: 0.85rem;
-  color: rgba(247, 242, 232, 0.65);
 }
 
 /* ==========================================================================
@@ -1032,24 +1004,19 @@ img, svg {
     will-change: auto;
   }
 
-  .ticker::before,
   .ticker-arrow {
     animation: none !important;
   }
 
-  .ticker:hover .ticker-track {
-    animation: none;
-  }
-
   .btn,
   .card,
-  .ticker {
+  .connect-btn {
     transition: none;
   }
 
   .btn:hover,
   .card:hover,
-  .ticker:hover {
+  .connect-btn:hover {
     transform: none;
   }
 }
@@ -1158,8 +1125,19 @@ img, svg {
     font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 
-  .ticker-wrap {
-    padding: 1.25rem 1.25rem 1.75rem;
+  .connect-panel {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin: 0 1.25rem 1.75rem;
+    padding: 1.25rem;
+  }
+
+  .connect-title {
+    white-space: normal;
+  }
+
+  .connect-btn {
+    width: 100%;
   }
 
   .section-inner {
@@ -1188,32 +1166,6 @@ img, svg {
 
   .timeline-stop {
     padding-left: 68px;
-  }
-
-  /* On small screens the sign wraps instead of truncating or scrolling */
-  .ticker {
-    padding: 0.95rem 1.1rem;
-  }
-
-  .ticker-viewport {
-    white-space: normal;
-  }
-
-  .ticker-track {
-    display: block;
-  }
-
-  .ticker-text {
-    white-space: normal;
-    line-height: 1.5;
-  }
-
-  .ticker-text + .ticker-text {
-    display: none;
-  }
-
-  .ticker:hover .ticker-track {
-    animation: none;
   }
 
   .resume-actions {
