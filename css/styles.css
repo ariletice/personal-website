@@ -1026,7 +1026,8 @@ img, svg {
 .projects-media-layer {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  /* Above the wall PNG: openings are painted checkerboard, not real alpha */
+  z-index: 2;
 }
 
 .projects-slot {
@@ -1038,6 +1039,7 @@ img, svg {
   display: block;
   overflow: hidden;
   background: #0b0a12;
+  border-radius: 2px;
   box-shadow:
     inset 0 0 0 1px rgba(255, 244, 232, 0.04),
     0 0 18px rgba(137, 135, 236, 0.18),
@@ -1048,8 +1050,8 @@ img, svg {
 .projects-slot img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center top;
   display: block;
   background: #0b0a12;
 }
@@ -1072,7 +1074,7 @@ img, svg {
 .projects-frame {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
