@@ -661,11 +661,11 @@ img, svg {
   filter: blur(7px);
 }
 
-.exp-node--pursuit .exp-marker {
-  background: #f39ab8;
-  box-shadow: 0 0 0 3px rgba(243, 154, 184, 0.25);
+.exp-node--mercor .exp-marker {
+  background: var(--chartreuse);
+  box-shadow: 0 0 0 3px rgba(199, 204, 16, 0.28);
 }
-.exp-node--pursuit .exp-marker::before { background: #f39ab8; }
+.exp-node--mercor .exp-marker::before { background: var(--chartreuse); }
 
 .exp-node--tunnel .exp-marker {
   background: #598ffd;
@@ -713,7 +713,7 @@ img, svg {
   backdrop-filter: blur(8px);
 }
 
-.exp-node--pursuit .exp-panel { border-color: rgba(243, 154, 184, 0.28); }
+.exp-node--mercor .exp-panel { border-color: rgba(199, 204, 16, 0.32); }
 .exp-node--tunnel .exp-panel { border-color: rgba(89, 143, 253, 0.28); }
 .exp-node--babes .exp-panel { border-color: rgba(255, 140, 120, 0.28); }
 .exp-node--ops .exp-panel { border-color: rgba(94, 210, 214, 0.28); }
@@ -787,7 +787,6 @@ img, svg {
   white-space: nowrap;
 }
 
-.exp-node--pursuit .exp-badge { background: #f39ab8; }
 .exp-node--tunnel .exp-badge { background: #598ffd; color: #fff4e8; }
 .exp-node--babes .exp-badge { background: #ff8c78; }
 .exp-node--ops .exp-badge { background: #5ed2d6; }
