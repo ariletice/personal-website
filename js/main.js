@@ -5,7 +5,6 @@
   "use strict";
 
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var mobileQuery = window.matchMedia("(max-width: 768px)");
 
   var revealTargets = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
 
@@ -31,42 +30,23 @@
     });
   }
 
-  /* ---------- Experience accordion ---------- */
-  var nodes = Array.prototype.slice.call(document.querySelectorAll(".exp-node"));
+  /* ---------- Experience scene videos ---------- */
+  var sceneVideos = Array.prototype.slice.call(document.querySelectorAll(".exp-scene-video"));
 
-  function setNodeOpen(node, open) {
-    var toggle = node.querySelector(".exp-toggle");
-    var details = node.querySelector(".exp-details");
-    if (!toggle || !details) return;
-
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      details.removeAttribute("hidden");
-      node.classList.add("is-open");
-    } else {
-      details.setAttribute("hidden", "");
-      node.classList.remove("is-open");
-    }
-  }
-
-  function closeOtherNodes(except) {
-    nodes.forEach(function (node) {
-      if (node !== except) setNodeOpen(node, false);
+  function pauseSceneVideos() {
+    sceneVideos.forEach(function (video) {
+      video.pause();
+      video.removeAttribute("autoplay");
     });
   }
 
-  nodes.forEach(function (node) {
-    var toggle = node.querySelector(".exp-toggle");
-    if (!toggle) return;
-
-    toggle.addEventListener("click", function () {
-      var willOpen = toggle.getAttribute("aria-expanded") !== "true";
-      if (willOpen && mobileQuery.matches) {
-        closeOtherNodes(node);
-      }
-      setNodeOpen(node, willOpen);
+  if (prefersReducedMotion.matches) {
+    pauseSceneVideos();
+  } else if (prefersReducedMotion.addEventListener) {
+    prefersReducedMotion.addEventListener("change", function (event) {
+      if (event.matches) pauseSceneVideos();
     });
-  });
+  }
 
   /* ---------- Contact form ----------
      Integration point: set CONTACT_FORM_ENDPOINT to a Formspree, Getform,
