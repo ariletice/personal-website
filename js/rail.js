@@ -89,6 +89,15 @@
     document.addEventListener(event, e => { if (!rail.contains(e.target)) close(); });
   }
   if ('IntersectionObserver' in window && !motion.matches) {
+    const connector = document.querySelector('.connector');
+    connector.classList.add('waiting');
+    const approach = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      connector.classList.replace('waiting', 'tracing');
+      approach.disconnect();
+    }, {threshold: 0.15});
+    approach.observe(connector);
+
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       if (!entered) rail.classList.add('play');

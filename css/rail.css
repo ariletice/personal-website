@@ -20,9 +20,9 @@
     radial-gradient(ellipse at 90% 80%,#36182066,transparent 29%),
     radial-gradient(#ffffff0d .6px,transparent 1px) 0 0/3px 3px,#100d10;
 }
-.rail-title,.rail-motto,.rail-caption,.rail-key {position:absolute;pointer-events:none}
+.rail-title,.rail-caption,.rail-key {position:absolute;pointer-events:none}
 .rail-title {left:15.3%;top:10.7%;transform:rotate(1.8deg);transform-origin:left top}
-.rail-title span,.rail-motto,.rail-caption,.stop small {
+.rail-title span,.rail-caption,.stop small {
   font:500 .89cqw/1.65 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;
 }
 .rail-title span {display:block;margin:0 0 1.4cqw .4cqw}
@@ -30,7 +30,6 @@
   margin:0;font:900 6.15cqw/.85 'Arial Black',Arial,sans-serif;
   letter-spacing:-.062em;color:var(--lime);text-shadow:0 0 1.2cqw #d2ff281c;
 }
-.rail-motto {top:22%;left:53.3%;border-left:1px solid #ffffff88;padding-left:2.5cqw;margin:0;font-size:.82cqw;letter-spacing:.21em}
 .rail-caption {right:10.5%;top:18%;font-size:.78cqw;transform:rotate(2deg)}
 .rail-map {position:absolute;left:12%;top:32%;width:55%;height:36.8%}
 .rail-map svg {overflow:visible;display:block;width:100%;height:100%}
@@ -94,7 +93,7 @@
   .rail-title {top:4%;left:5%;transform:none}
   .rail-title span {font-size:2.3cqw}
   #experience .rail-title h2 {font-size:10.6cqw}
-  .rail-caption,.rail-motto {display:none}
+  .rail-caption {display:none}
   .rail-map {left:0;top:26cqw;width:100%;height:51cqw}
   .stop::before {width:2.7cqw;height:2.7cqw;border-width:.7cqw}
   .s0::before,.s3::before {box-shadow:0 0 0 .65cqw #100d10,0 0 0 1.3cqw white}
@@ -118,15 +117,8 @@
 
 /* Editorial sections between the full-width station scenes */
 #about, #projects, .toolkit {background:#120f14;color:#fff6eb;border:0}
-#about {background:radial-gradient(ellipse at 0 100%,#491e2d,transparent 52%),#120f14}
-#about .about-inner {max-width:var(--max-width);display:grid;grid-template-columns: .93fr 1.07fr;gap:5%;padding-block:clamp(3rem,7vw,7rem)}
 .line-label {font:500 .78rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.16em;color:#ff87b4;margin:0 0 1.45rem}
-#about h2,#projects h2,.toolkit h2 {color:#fff6eb;font:700 clamp(3rem,6.6vw,6.6rem)/.97 var(--font-heading);letter-spacing:-.065em;margin:0 0 1.5rem}
-#about em {display:block;font:italic 1.16em/.99 'Bodoni Moda',Georgia,serif;color:#d2ff28}
-.next-stop {display:inline-block;margin-top:1rem;color:#fff6eb;border-bottom:1px solid #ff64a5;text-decoration:none;padding-bottom:5px}
-.bio p {font:400 clamp(1rem,1.45vw,1.18rem)/1.6 Inter,Arial,sans-serif;color:#e0d5d9;margin:0 0 1.1em}
-.bio p:first-child {font:500 clamp(1.35rem,2vw,1.75rem)/1.32 var(--font-heading);letter-spacing:-.023em;color:#fff6eb}
-.bio strong {color:white;font-weight:600}
+#projects h2,.toolkit h2 {color:#fff6eb;font:700 clamp(3rem,6.6vw,6.6rem)/.97 var(--font-heading);letter-spacing:-.065em;margin:0 0 1.5rem}
 #projects .projects-inner {padding-block:clamp(3rem,6vw,6rem) 2rem}
 #projects .projects-intro {max-width:42rem}
 #projects .projects-sign-accent {color:#d2ff28}
@@ -151,9 +143,7 @@
 .keepsake .scan {position:absolute;left:44.45%;top:17.7%;width:11.8%;height:50.5%;object-fit:contain;background:#100d10;border-radius:12%;clip-path:polygon(0 0,100% 0,100% 72%,69% 66%,66% 75%,100% 94%,100% 100%,0 100%,0 91%,36% 75%,32% 66%,0 73%)}
 #stop-3 video {aspect-ratio:400/510;object-fit:cover}
 @media(max-width:760px){
-  #about .about-inner,.skill-grid {grid-template-columns:1fr;gap:2rem}
-  #about em {display:inline}
-  #about h2 {margin-bottom:0;font-size:clamp(2.6rem,10vw,4rem)}
+  .skill-grid {grid-template-columns:1fr;gap:2rem}
   .process {font-size:10vw}
   .skill-grid {gap:2.5rem}
   #projects .projects-sign-mobile {font-size:.72rem;letter-spacing:.03em}
@@ -166,3 +156,40 @@
 #projects .projects-slot:nth-child(4) {margin-left:.15%}
 #projects .projects-mobile-card img {object-fit:contain}
 #projects .projects-mobile-card {flex-shrink:0}
+
+/* About and the approach to Experience in Motion */
+#about {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 128%,#e2506d66,transparent 49%),radial-gradient(ellipse at 0% 82%,#63223669,transparent 50%),linear-gradient(155deg,#1c141b,#100e12 68%,#341725)}
+#about:before {content:"";position:absolute;inset:0;background:radial-gradient(#ffead511 .6px,transparent .9px) 0 0/3px 3px;opacity:.55;z-index:-1}
+#about .about-inner {max-width:1500px;padding:6vw 7vw max(8vw,100px);display:grid;grid-template-columns:minmax(0,49fr) minmax(0,46fr);gap:5vw}
+#about h2 {font:700 clamp(48px,5.6vw,88px)/.99 "Space Grotesk",Arial,sans-serif;letter-spacing:-.072em;margin:0}
+#about h2 em {display:block;margin-top:.2em;font:italic 500 1.01em/1.03 "Bodoni Moda",Georgia,serif;letter-spacing:-.065em;color:#ff91b0}
+#about .line-label {display:flex;align-items:center;gap:1em;letter-spacing:.24em;font-size:12px;color:#fff2e9;margin-bottom:2.1vw}
+#about .line-label:before {content:"";width:11px;height:11px;background:#d2ff28;box-shadow:0 0 15px #d2ff2855;border-radius:50%}
+#about .bio {padding-top:3.35vw}
+#about .bio p {font:400 clamp(16px,1.32vw,21px)/1.53 Inter,Arial,sans-serif;margin:0 0 1em;color:#eadfe2}
+#about .bio p:first-child {font:500 clamp(20px,1.84vw,29px)/1.25 "Space Grotesk",Arial,sans-serif;color:#fff7ed;letter-spacing:-.024em}
+#about .bio p:last-child {margin:1.5em 0 0;color:#d2ff28;font:600 clamp(17px,1.45vw,23px)/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em}
+#experience {position:relative}
+#experience:after {content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:6.2vw;background:linear-gradient(#401824aa,transparent)}
+@media(max-width:760px){
+ #about .about-inner {display:block;padding:50px 7vw max(75px,15vw)}
+ #about .line-label {margin-bottom:23px;font-size:11px}
+ #about h2 {font-size:10.9vw}
+ #about h2 em {font-size:1.03em}
+ #about .bio {padding-top:32px}
+ #about .bio p {font-size:16px}
+ #about .bio p:last-child {max-width:26ch}
+}
+/* Match the map's SVG scale and route C's x=1110 centerline. */
+.connector {position:absolute;bottom:0;left:12%;width:55%;height:auto;max-width:none;overflow:visible;pointer-events:none}
+@media(max-width:960px) {
+  .connector {left:3vw;width:calc(100% - 6vw)}
+  .connector-stop {transform:translate(162px,43px)}
+  #about .about-inner {padding-bottom:max(75px,15vw)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .connector.waiting path {stroke-dasharray:1;stroke-dashoffset:1}
+  .connector.waiting .connector-stop {opacity:0}
+  .connector.tracing path {stroke-dasharray:1;animation:draw 1.8s ease-in-out both}
+  .connector.tracing .connector-stop {animation:appear .35s .36s both}
+}
