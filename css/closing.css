@@ -1,0 +1,62 @@
+/* A paper transfer and a direct route to LinkedIn. */
+.terminus, .endline {
+  --ink:#151015; --paper:#fff5e7; --rose:#ff94b4; --lime:#d2ff28;
+  color:var(--paper); background:var(--ink);
+}
+.terminus {
+  display:grid; grid-template-columns:1fr 1fr; gap:8vw; align-items:center;
+  padding:clamp(60px,8vw,140px) 7vw;
+  background:radial-gradient(ellipse at 13% 0%,#6c233b77,transparent 65%),
+             radial-gradient(#ffffff09 .65px,transparent .9px) 0 0/3px 3px,var(--ink);
+}
+.terminus section {min-width:0;scroll-margin-top:32px}
+.pass {
+  color:var(--ink);position:relative;transform:rotate(-3deg);isolation:isolate;
+  padding:clamp(20px,2.4vw,46px) 20% clamp(20px,2.4vw,46px) 6%;
+  background:radial-gradient(#32122416 .7px,transparent .85px) 0 0/3px 3px,
+             linear-gradient(115deg,#ffb3c8,#ff8db0);
+  border-radius:10px;
+  mask:radial-gradient(circle at 86% 0,transparent 10px,black 11px) top/100% 51% no-repeat,
+       radial-gradient(circle at 86% 100%,transparent 10px,black 11px) bottom/100% 51% no-repeat;
+}
+#resume {filter:drop-shadow(0 17px 14px #07030866)}
+.pass-head,.pass-links,.endline,.endline nav {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pass-head,.pass-head h2,.pass-stub,.closing-label,.endline {
+  font:600 clamp(11px,.94vw,16px)/1.35 var(--font-mono);
+  letter-spacing:.08em;text-transform:uppercase;margin:0;
+}
+.pass-head {border-bottom:2px solid;padding-bottom:12px}
+.pass-main {padding:clamp(25px,3.2vw,65px) 0}
+.pass-main p {font:700 3.18vw/1.04 var(--font-heading);letter-spacing:-.065em;margin:0 0 6px}
+.pass-main span {font-size:clamp(13px,1.18vw,22px)}
+.pass-links {border-top:2px solid;padding-top:10px;flex-wrap:wrap;gap:0 10px}
+.pass-links a,.connect-link {display:inline-flex;align-items:center;gap:.5em;min-height:44px;text-decoration:none;font:700 clamp(14px,1.18vw,22px)/1.3 var(--font-heading)}
+.pass-links a:hover,.endline a:hover {text-decoration:underline;text-underline-offset:4px}
+.pass-stub {position:absolute;inset:0 0 0 86%;border-left:2px dashed #34102188;display:flex;align-items:center;justify-content:center;gap:12px;writing-mode:vertical-rl}
+.pass-stub:before {content:"";height:50%;width:46%;background:repeating-linear-gradient(0deg,#171014 0 2px,transparent 2px 4px,#171014 4px 5px,transparent 5px 8px,#171014 8px 13px,transparent 13px 15px)}
+.closing-label {color:var(--rose);display:flex;align-items:center;gap:12px}
+.closing-label:before {content:"";width:11px;height:11px;background:var(--lime);border-radius:50%}
+#contact h2 {font:700 5.8vw/1.08 var(--font-heading);letter-spacing:-.075em;margin:22px 0}
+#contact em {font:italic 500 1em/1.08 'Bodoni Moda',Georgia,serif;color:var(--rose);letter-spacing:-.065em}
+#contact h2+p {max-width:39ch;color:#eadfe2;font-size:clamp(16px,1.36vw,23px);margin:0 0 25px}
+.connect-link {color:var(--ink);background:var(--lime);border-radius:40px;padding:15px 24px;gap:1.5em}
+.connect-link:hover {background:var(--paper)}
+.endline {padding:24px 7vw;border-top:1px solid #fff4;font-weight:400;color:#dacdd3}
+.endline a {display:inline-block;text-decoration:none;padding:12px 0}
+.endline nav {gap:clamp(18px,3vw,60px)}
+.endline a:last-child {color:var(--lime)}
+@media(max-width:850px) {
+  .terminus {grid-template-columns:1fr;gap:58px;padding:56px 7vw}
+  .pass {max-width:510px;margin:auto}
+  .pass-main p {font-size:min(7vw,43px)}
+  .pass-links a {font-size:clamp(12px,3.3vw,16px)}
+  .pass-head,.pass-head h2,.pass-stub {font-size:10px}
+  #contact h2 {font-size:min(12vw,80px)}
+  .endline {flex-direction:column-reverse;align-items:start}
+  .endline nav {width:100%;gap:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pass,.connect-link span {transition:transform .28s ease}
+  .pass:is(:hover,:focus-within){transform:rotate(-1deg)}
+  .connect-link:hover span{transform:translate(2px,-2px)}
+}
