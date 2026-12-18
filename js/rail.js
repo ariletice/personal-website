@@ -1,0 +1,79 @@
+(() => {
+  const rail = document.querySelector('.rail');
+  const stops = [...rail.querySelectorAll('.stop')];
+  const cards = [...rail.querySelectorAll('.rail-card')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = -1;
+  let returning = false;
+  let entered = false;
+
+  function close(restore = false) {
+    if (active < 0) return;
+    const stop = stops[active];
+    cards[active].querySelector('video')?.pause();
+    cards[active].hidden = true;
+    stop.setAttribute('aria-expanded', 'false');
+    active = -1;
+    if (restore) {
+      returning = true;
+      stop.focus({preventScroll:true});
+      returning = false;
+    }
+  }
+
+  function open(i, hover) {
+    if (returning || active === i || (hover && rail.contains(document.activeElement))) return;
+    entered = true;
+    rail.classList.remove('play');
+    close();
+    active = i;
+    stops[i].setAttribute('aria-expanded', 'true');
+    cards[i].hidden = false;
+    const video = cards[i].querySelector('video');
+    if (video && !motion.matches) video.play().catch(() => {});
+  }
+
+  stops.forEach((stop, i) => {
+    cards[i].hidden = true;
+    stop.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') open(i, true);
+    });
+    stop.addEventListener('focus', () => open(i));
+    stop.addEventListener('click', () => open(i));
+    stop.addEventListener('keydown', event => {
+      if (event.key === 'Tab' && !event.shiftKey && active === i) {
+        event.preventDefault();
+        cards[i].querySelector('video, button').focus();
+      }
+    });
+    cards[i].addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      if (event.shiftKey && event.target === cards[i].querySelector('video, button')) {
+        event.preventDefault();
+        stop.focus();
+      } else if (!event.shiftKey && event.target.tagName === 'BUTTON' && stops[i+1]) {
+        event.preventDefault();
+        stops[i+1].focus();
+      }
+    });
+    cards[i].querySelector('button').onclick = () => close(true);
+  });
+  rail.classList.add('ready');
+  rail.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse' && !rail.contains(document.activeElement)) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close(rail.contains(document.activeElement));
+  });
+  for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, e => { if (!rail.contains(e.target)) close(); });
+  }
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      if (!entered) rail.classList.add('play');
+      observer.disconnect();
+    }, {threshold:0.25});
+    observer.observe(rail);
+  }
+})();

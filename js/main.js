@@ -1,5 +1,5 @@
 /* Arielle Stevenson — Transit Portfolio
-   Scroll reveals, experience accordion, contact form. */
+   Scroll reveals, contact form. */
 
 (function () {
   "use strict";
@@ -30,42 +30,14 @@
     });
   }
 
-  /* ---------- Experience scene videos ---------- */
-  var sceneVideos = Array.prototype.slice.call(document.querySelectorAll(".exp-scene-video"));
-
-  function pauseSceneVideos() {
-    sceneVideos.forEach(function (video) {
-      video.pause();
-      video.removeAttribute("autoplay");
-    });
-  }
-
-  if (prefersReducedMotion.matches) {
-    pauseSceneVideos();
-  } else if (prefersReducedMotion.addEventListener) {
-    prefersReducedMotion.addEventListener("change", function (event) {
-      if (event.matches) pauseSceneVideos();
-    });
-  }
-
-  /* ---------- Contact form ----------
-     Integration point: set CONTACT_FORM_ENDPOINT to a Formspree, Getform,
-     Web3Forms, or similar form endpoint URL when ready.
-     Leave empty until a real endpoint is configured — the UI will validate
-     and show the error fallback with a direct email link.
-     Example: "https://formspree.io/f/xxxxxxxx"
-  */
-  var CONTACT_FORM_ENDPOINT = "";
-  var CONTACT_FALLBACK_EMAIL = "hello@ariellestevenson.com";
-
+  // Contact drafts are sent by the visitor in their own mail app.
   var form = document.getElementById("contact-form");
   if (form) {
     var nameInput = document.getElementById("contact-name");
     var emailInput = document.getElementById("contact-email");
     var messageInput = document.getElementById("contact-message");
-    var submitBtn = document.getElementById("contact-submit");
     var statusEl = document.getElementById("contact-status");
-    var sending = false;
+    form.noValidate = true; form.hidden = false;
 
     function setFieldError(input, message) {
       var field = input.closest(".contact-field");
@@ -90,24 +62,6 @@
       statusEl.hidden = true;
       statusEl.classList.remove("is-success", "is-error");
       statusEl.innerHTML = "";
-    }
-
-    function showSuccess() {
-      statusEl.classList.remove("is-error");
-      statusEl.classList.add("is-success");
-      statusEl.textContent = "Message sent. I’ll be in touch soon.";
-      statusEl.hidden = false;
-    }
-
-    function showError() {
-      statusEl.classList.remove("is-success");
-      statusEl.classList.add("is-error");
-      statusEl.innerHTML =
-        "Something went wrong. Please try again or " +
-        '<a href="mailto:' +
-        CONTACT_FALLBACK_EMAIL +
-        '">email me directly</a>.';
-      statusEl.hidden = false;
     }
 
     function isValidEmail(value) {
@@ -149,12 +103,6 @@
         : null;
     }
 
-    function setSending(isSending) {
-      sending = isSending;
-      submitBtn.disabled = isSending;
-      submitBtn.textContent = isSending ? "Sending…" : "Send Message";
-    }
-
     [nameInput, emailInput, messageInput].forEach(function (input) {
       input.addEventListener("input", function () {
         if (input.closest(".contact-field").classList.contains("is-invalid")) {
@@ -165,7 +113,7 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (sending) return;
+
 
       clearStatus();
       var data = validate();
@@ -180,34 +128,12 @@
       emailInput.value = data.email;
       messageInput.value = data.message;
 
-      if (!CONTACT_FORM_ENDPOINT) {
-        showError();
-        return;
-      }
-
-      setSending(true);
-
-      var body = new FormData();
-      body.append("name", data.name);
-      body.append("email", data.email);
-      body.append("message", data.message);
-
-      fetch(CONTACT_FORM_ENDPOINT, {
-        method: "POST",
-        body: body,
-        headers: { Accept: "application/json" },
-      })
-        .then(function (response) {
-          if (!response.ok) throw new Error("Request failed");
-          form.reset();
-          showSuccess();
-        })
-        .catch(function () {
-          showError();
-        })
-        .then(function () {
-          setSending(false);
-        });
+      var destination = document.querySelector(".direct-email").href;
+      var subject = encodeURIComponent("Portfolio inquiry from " + data.name);
+      var body = encodeURIComponent(data.message + "\n\n" + data.name + "\n" + data.email);
+      statusEl.textContent = "Send the draft in your email app. If it didn’t open, copy your note and use the address above.";
+      statusEl.hidden = false;
+      window.location.href = destination + "?subject=" + subject + "&body=" + body;
     });
   }
 })();
