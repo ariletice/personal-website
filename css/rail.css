@@ -118,17 +118,7 @@
 /* Editorial sections between the full-width station scenes */
 #about, #projects, .toolkit {background:#120f14;color:#fff6eb;border:0}
 .line-label {font:500 .78rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.16em;color:#ff87b4;margin:0 0 1.45rem}
-#projects h2,.toolkit h2 {color:#fff6eb;font:700 clamp(3rem,6.6vw,6.6rem)/.97 var(--font-heading);letter-spacing:-.065em;margin:0 0 1.5rem}
-#projects .projects-inner {padding-block:clamp(3rem,6vw,6rem) 2rem}
-#projects .projects-intro {max-width:42rem}
-#projects .projects-sign-accent {color:#d2ff28}
-#poster-view {padding:0;border:1px solid #fff5;border-radius:14px;background:#151217;color:white;margin:auto;max-width:92vw}
-#poster-view::backdrop {background:#08050bea}
-#poster-view img {display:block;width:min(44vh,85vw);height:auto}
-#poster-view div {display:flex;align-items:center;justify-content:space-between;font:14px var(--font-mono)}
-#poster-view button {width:48px;height:48px;font:24px Arial;background:#151217;color:white;border:0;cursor:pointer}
-#poster-view button:hover {color:#d2ff28}
-.poster-close {position:absolute;right:0;top:0;border-radius:0 0 0 12px}
+.toolkit h2 {color:#fff6eb;font:700 clamp(3rem,6.6vw,6.6rem)/.97 var(--font-heading);letter-spacing:-.065em;margin:0 0 1.5rem}
 .toolkit .section-inner {padding-block:3rem 5rem}
 .toolkit h2 {font-size:clamp(2.5rem,4vw,4.4rem)}
 .skill-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
@@ -145,16 +135,8 @@
   .skill-grid {grid-template-columns:1fr;gap:2rem}
   .process {font-size:10vw}
   .skill-grid {gap:2.5rem}
-  #projects .projects-sign-mobile {font-size:.72rem;letter-spacing:.03em}
 }
 
-#projects .projects-slot img {object-fit:contain;object-position:center}
-#projects .projects-slot {width:14.45%;margin-left:.28%}
-#projects .projects-slot:first-child {margin-left:.55%}
-#projects .projects-slot:nth-child(3) {margin-left:.13%}
-#projects .projects-slot:nth-child(4) {margin-left:.15%}
-#projects .projects-mobile-card img {object-fit:contain}
-#projects .projects-mobile-card {flex-shrink:0}
 
 /* About and the approach to Experience in Motion */
 #about {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 128%,#e2506d66,transparent 49%),radial-gradient(ellipse at 0% 82%,#63223669,transparent 50%),linear-gradient(155deg,#1c141b,#100e12 68%,#341725)}

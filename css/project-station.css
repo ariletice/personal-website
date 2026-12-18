@@ -1,0 +1,45 @@
+#projects {font:17px/1.55 Arial,sans-serif}
+#projects :is(header,article,.wall,nav) {max-width:1800px;margin:auto}
+#projects header, #projects article {
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:5vw 7vw;
+  background:radial-gradient(ellipse at 15% 115%,#5b2032,transparent 58%);
+}
+#projects :is(h2,h3,h4,p) {margin:0}
+#projects h2,#projects h3 {font:700 clamp(38px,5.45vw,96px)/1 var(--font-heading);letter-spacing:-.07em}
+#projects em {font:italic 500 1.05em/1 'Bodoni Moda',Georgia,serif;color:#ff91b0}
+#projects small {display:block;font:12px/1.5 monospace;letter-spacing:.17em;text-transform:uppercase;color:#ff91b0;margin-bottom:20px}
+#projects small:before {content:'●';color:#d2ff28;margin-right:12px}
+#projects p {max-width:48ch;color:#eadfe3;font-size:clamp(16px,1.44vw,24px)}
+#projects header p {font:500 clamp(19px,1.85vw,32px)/1.4 var(--font-heading)}
+#projects button {color:inherit;cursor:pointer;font:600 16px var(--font-heading);border:0;background:none}
+#projects .wall {position:relative;overflow:hidden}
+.wall>img {width:100%;max-width:none;height:auto}
+/* Align the interactive posters with the two illuminated frames. */
+#projects .wall button {
+  position:absolute;top:20.6%;height:56.3%;padding:0;overflow:hidden;left:8.6%;width:55.1%;border-radius:2px;
+}
+#projects .wall button+button {left:68.25%;width:23.6%;background:#0b2462}
+#projects .wall button:is(:hover,:focus-visible) {outline:3px solid #d2ff28;box-shadow:0 0 30px #dbff4880}
+.wall video {display:block;width:100%;height:100%;object-fit:fill}
+.wall button:after {content:"";position:absolute;inset:0;box-shadow:inset 0 0 12px #10071399;background:linear-gradient(120deg,#fff1,transparent 32%,#fff1 58%,transparent 62%);pointer-events:none}
+.wall [data-project="stock"] :is(img,canvas) {position:absolute;left:0;top:-11%;width:100%;height:auto}
+.stock-copy {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;text-align:left}
+#projects nav {display:flex;gap:25px;padding:0 7vw;background:#100d10;border-bottom:1px solid #ffffff26}
+#projects nav button {padding:18px 0;border-bottom:3px solid transparent}
+#projects nav button[aria-pressed=true] {color:#d2ff28;border-color:#d2ff28}
+#projects nav .pause {margin-left:auto;font-size:14px}
+#projects article {align-items:start;background:radial-gradient(ellipse at 16% 0%,#371821,transparent 58%);padding-bottom:6vw}
+#projects article[hidden] {display:none}
+#projects h3 {margin-bottom:22px}
+#projects h4 {font:700 20px var(--font-heading);color:#d2ff28;margin-bottom:8px}
+#projects p+h4 {margin-top:22px}
+@media(max-width:720px) {
+  #projects header,#projects article {grid-template-columns:1fr;gap:24px;padding:36px 6vw}
+  #projects small {font-size:11px;margin-bottom:14px}
+  #projects h2 {font-size:12vw}
+  .wall>img {width:110%;margin-left:-5%}
+  #projects .wall button {left:4.46%;width:60.61%}
+  #projects .wall button+button {left:70.08%;width:25.96%}
+  #projects nav {gap:12px;padding:0 4vw}
+  #projects nav button,#projects nav .pause {font-size:13px}
+}
