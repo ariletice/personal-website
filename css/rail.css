@@ -11,7 +11,7 @@
   position:relative; aspect-ratio:1672/941; background:var(--photo) center/cover;
   isolation:isolate;
 }
-.rail-face::before {
+.rail-glass,.rail-face::before {
   position:absolute; inset:0;
   clip-path:polygon(12% 6.3%,92% 15.7%,92% 88%,12% 92%);
 }
@@ -32,8 +32,8 @@
 }
 .rail-motto {top:22%;left:53.3%;border-left:1px solid #ffffff88;padding-left:2.5cqw;margin:0;font-size:.82cqw;letter-spacing:.21em}
 .rail-caption {right:10.5%;top:18%;font-size:.78cqw;transform:rotate(2deg)}
-.rail-map {position:absolute;left:12%;top:32%;width:55%;height:36.8%;overflow:hidden}
-.rail-map svg {display:block;width:100%;height:100%}
+.rail-map {position:absolute;left:12%;top:32%;width:55%;height:36.8%}
+.rail-map svg {overflow:visible;display:block;width:100%;height:100%}
 .track {filter:drop-shadow(0 0 3px #ffffff26)}
 .stop {
   position:absolute;transform:translate(-50%,-50%);width:max(44px,3cqw);height:max(44px,3cqw);
@@ -66,7 +66,7 @@
 .rail-key span:nth-child(3) b {background:var(--pink)}
 .rail-key span:nth-child(4) b {background:var(--lime)}
 .ready .rail-cards {position:absolute;top:33%;right:8.6%;width:24.5%;transform:rotate(.65deg)}
-.rail-card {--accent:var(--blue);border:1px solid #fff;border-radius:1.2cqw;background:#100e10f5;overflow:auto;scrollbar-width:thin}
+.rail-card {--accent:var(--blue);border:1px solid #fff;border-radius:1.2cqw;background:#100e10;overflow:auto;scrollbar-width:thin}
 .ready .rail-card {max-height:29cqw}
 .rail-card[hidden],.rail:not(.ready) .rail-card button {display:none}
 #stop-0 {--accent:var(--orange)}
@@ -95,7 +95,7 @@
 @media(max-width:960px) {
   .rail {background:linear-gradient(115deg,#4b2329,#f6a193 10%,#783e39 38%,#ffc0a6 76%,#73233f);padding:3vw}
   .rail-face {aspect-ratio:auto;height:109cqw;overflow:hidden;background:#100d10;border-radius:3cqw;box-shadow:0 0 2cqw #370818}
-  .rail-face::before {clip-path:none}
+  .rail-glass,.rail-face::before {clip-path:none}
   .rail-title {top:4%;left:5%;transform:none}
   .rail-title span {font-size:2.3cqw}
   #experience .rail-title h2 {font-size:10.6cqw}
