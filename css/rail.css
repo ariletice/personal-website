@@ -138,9 +138,7 @@
 .skill-grid h3 {font:700 1.4rem var(--font-heading);margin:1.1rem 0 .55rem;letter-spacing:-.03em}
 .skill-grid p {color:#d8cdd2;margin:0;line-height:1.55}
 #stop-0 .rail-body {display:block}
-.keepsake {position:relative;margin-bottom:10px}
-.keepsake img {display:block}
-.keepsake .scan {position:absolute;left:44.45%;top:17.7%;width:11.8%;height:50.5%;object-fit:contain;background:#100d10;border-radius:12%;clip-path:polygon(0 0,100% 0,100% 72%,69% 66%,66% 75%,100% 94%,100% 100%,0 100%,0 91%,36% 75%,32% 66%,0 73%)}
+#stop-0 .keepsake {display:block;aspect-ratio:16/9;margin-bottom:10px}
 #stop-3 video {aspect-ratio:9/16;object-fit:contain;background:#100d10}
 @media(max-width:760px){
   .skill-grid {grid-template-columns:1fr;gap:2rem}
