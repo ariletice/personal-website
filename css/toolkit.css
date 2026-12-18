@@ -1,0 +1,70 @@
+.toolkit {
+  margin:auto; max-width:1750px; container-type:inline-size;
+  background:#160e10; color:#fffaf4; font-family:"Helvetica Neue",Arial,sans-serif;
+  line-height:normal;
+}
+
+.toolkit .top, .toolkit .bottom {background:url(../assets/toolkit-sign.png) top center/100% auto;height:11.9cqw}
+.toolkit .bottom {height:6cqw;background-position:bottom}
+.toolkit .board {background:linear-gradient(90deg,#4c1c17,#ff8e8d 1.9%,#351814 2.2%,#9a5040 2.6%,#1a100f 3.2%,#120f0e 9%,#0c0b0b 67%,#17100f 96.7%,#98554b 97.1%,#281211 97.6%,#f48682 98%,#552223);padding:0 5cqw 1.2cqw}
+.toolkit header {display:flex;align-items:center;justify-content:space-between;border-top:.39cqw solid;padding:1.55cqw 0 1.8cqw}
+.toolkit h2 {font-family:inherit;font-size:5.5cqw;line-height:1;letter-spacing:-.065em;margin:0}
+.toolkit details {border-top:1px solid #fff9;--color:#ff9512}
+.toolkit details:nth-of-type(2) {--color:#62bbff}
+.toolkit details:nth-of-type(3) {--color:#ff5a9d}
+.toolkit details:nth-of-type(4) {--color:#d6ff27}
+.toolkit summary {display:grid;grid-template-columns:5.2cqw 1fr 31cqw 3.3cqw;gap:1.55cqw;align-items:center;list-style:none;padding:1.55cqw 0;cursor:pointer}
+.toolkit summary::-webkit-details-marker {display:none}
+.toolkit b {display:grid;place-items:center;background:var(--color);color:black;aspect-ratio:1;border-radius:50%;font-size:3.2cqw}
+.toolkit strong {display:block;font-size:2.22cqw;line-height:1.1;letter-spacing:-.04em}
+.toolkit small {display:block;color:#d0c9c6;font-size:max(14px,1.32cqw);margin-top:.5cqw}
+.toolkit i {font:normal max(14px,1.55cqw) Arial;letter-spacing:-.025em}
+.toolkit summary:after {content:'→';font:bold 3.5cqw/1 Arial;justify-self:end}
+.toolkit details[open] summary:after {content:'↓'}
+.toolkit summary:hover:after, .toolkit details[open] strong, .toolkit details[open] summary:after {color:var(--color)}
+.toolkit summary:focus-visible {outline:2px solid var(--color)}
+.toolkit aside {margin:0 4.8cqw 2cqw 6.75cqw;border-left:3px solid var(--color);padding-left:1.5cqw;display:grid;grid-template-columns:1.45fr 1fr;gap:4cqw;font-size:max(14px,1.36cqw);line-height:1.45}
+.toolkit p {margin:0}
+.toolkit .caption, .toolkit header span {display:block;letter-spacing:.12em;font: bold max(11px,1cqw) monospace;text-transform:uppercase;color:var(--color);margin-bottom:.55cqw}
+.toolkit header span {color:#dfd6cc;margin:0}
+@media(max-width:760px) {
+.toolkit .board {padding:0 6cqw 12px}
+.toolkit header {padding:5cqw 0}
+.toolkit h2 {font-family:inherit;font-size:8.8cqw}
+.toolkit header span {display:none}
+.toolkit summary {grid-template-columns:9cqw 1fr 5cqw;column-gap:2.5cqw;row-gap:9px;padding:18px 0}
+.toolkit b {font-size:5.8cqw;align-self:start}
+.toolkit strong {font-size:clamp(17px,4.6cqw,25px)}
+.toolkit small {font-size:14px;line-height:1.4;margin-top:6px}
+.toolkit i {grid-column:2/4;font-size:14px;color:var(--color)}
+.toolkit summary:after {grid-column:3;grid-row:1;align-self:start;font-size:6cqw}
+.toolkit aside {display:block;margin:0 1cqw 20px 11.5cqw;padding-left:12px;font-size:15px}
+.toolkit p+p {margin-top:12px}
+.toolkit .caption {font-size:11px;margin-bottom:4px}}
+/* Keep the rain above the sign face. The three drops run once on entry. */
+.toolkit .top {position:relative;overflow:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .toolkit .drop {
+    --fall:6.9cqw;
+    position:absolute;left:31%;top:2.7cqw;opacity:0;
+    width:clamp(3px,.4cqw,7px);height:clamp(5px,.68cqw,12px);
+    background:radial-gradient(ellipse at 32% 68%,white 5%,#ffd4ce99 29%,#672e4077 62%,#ffd7ca 90%);
+    border-radius:55% 55% 50% 50% / 75% 75% 35% 35%;
+    box-shadow:0 1px 2px #ffe2dba6;transform-origin:top;
+  }
+  .toolkit .drop:nth-child(2) {left:77%;animation-delay:2.1s}
+  .toolkit .drop:nth-child(3) {left:31%;animation-delay:3.4s}
+  .toolkit.visible .drop {animation-name:beam-drop;animation-duration:1.15s}
+  .toolkit .drop:first-child {animation-delay:.65s}
+  .toolkit summary:after {transition:transform .22s ease,color .2s}
+  .toolkit details:not([open]) summary:is(:hover,:focus-visible):after {transform:translateX(.4cqw)}
+  .toolkit details[open] aside {animation:tool-note .22s ease-out}
+}
+@keyframes beam-drop {
+  0% {opacity:0;transform:scale(.2)}
+  48% {opacity:.95;transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.95,.5)}
+  83% {opacity:.92;transform:translateY(var(--fall)) scale(.78,1.48)}
+  88% {opacity:.85;transform:translateY(calc(var(--fall) + .5cqw)) scale(2,.3)}
+  100% {opacity:0;transform:translateY(calc(var(--fall) + .5cqw)) scale(4,.06)}
+}
+@keyframes tool-note {from {opacity:0;transform:translateY(-4px)}}
