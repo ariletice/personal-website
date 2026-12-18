@@ -79,12 +79,7 @@
 .rail-body strong {display:block;text-transform:uppercase;color:var(--accent);font-size:.9em}
 .rail-body p {margin:.8em 0}
 .rail-body :is(video,img) {width:100%;align-self:center}
-.rail-portrait {background:var(--photo) 75.15% 56.3%/1100% auto no-repeat;aspect-ratio:150/265;align-self:start}
 .rail-number {font:bold 4cqw Arial;color:var(--blue)}
-.rail-body summary {list-style:none;cursor:pointer;font-weight:bold;margin-top:1.5em}
-.rail-body summary:hover {text-decoration:underline}
-.rail-body:has(details[open]) {display:block}
-.rail-body:has(details[open]) .rail-portrait {display:none}
 .rail.play .rail-face {animation:light 1s both}
 .play .track {stroke-dasharray:1;animation:draw 2s 1s both}
 .play .stop,.play .rail-cards {animation:appear 2s 3s both}
@@ -120,3 +115,54 @@
   .rail-body h3 {font-size:clamp(20px,5cqw,34px);margin-bottom:10px}
   .rail-number {font-size:12cqw}
 }
+
+/* Editorial sections between the full-width station scenes */
+#about, #projects, .toolkit {background:#120f14;color:#fff6eb;border:0}
+#about {background:radial-gradient(ellipse at 0 100%,#491e2d,transparent 52%),#120f14}
+#about .about-inner {max-width:var(--max-width);display:grid;grid-template-columns: .93fr 1.07fr;gap:5%;padding-block:clamp(3rem,7vw,7rem)}
+.line-label {font:500 .78rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.16em;color:#ff87b4;margin:0 0 1.45rem}
+#about h2,#projects h2,.toolkit h2 {color:#fff6eb;font:700 clamp(3rem,6.6vw,6.6rem)/.97 var(--font-heading);letter-spacing:-.065em;margin:0 0 1.5rem}
+#about em {display:block;font:italic 1.16em/.99 'Bodoni Moda',Georgia,serif;color:#d2ff28}
+.next-stop {display:inline-block;margin-top:1rem;color:#fff6eb;border-bottom:1px solid #ff64a5;text-decoration:none;padding-bottom:5px}
+.bio p {font:400 clamp(1rem,1.45vw,1.18rem)/1.6 Inter,Arial,sans-serif;color:#e0d5d9;margin:0 0 1.1em}
+.bio p:first-child {font:500 clamp(1.35rem,2vw,1.75rem)/1.32 var(--font-heading);letter-spacing:-.023em;color:#fff6eb}
+.bio strong {color:white;font-weight:600}
+#projects .projects-inner {padding-block:clamp(3rem,6vw,6rem) 2rem}
+#projects .projects-intro {max-width:42rem}
+#projects .projects-sign-accent {color:#d2ff28}
+#poster-view {padding:0;border:1px solid #fff5;border-radius:14px;background:#151217;color:white;margin:auto;max-width:92vw}
+#poster-view::backdrop {background:#08050bea}
+#poster-view img {display:block;width:min(44vh,85vw);height:auto}
+#poster-view div {display:flex;align-items:center;justify-content:space-between;font:14px var(--font-mono)}
+#poster-view button {width:48px;height:48px;font:24px Arial;background:#151217;color:white;border:0;cursor:pointer}
+#poster-view button:hover {color:#d2ff28}
+.poster-close {position:absolute;right:0;top:0;border-radius:0 0 0 12px}
+.toolkit .section-inner {padding-block:3rem 5rem}
+.toolkit h2 {font-size:clamp(2.5rem,4vw,4.4rem)}
+.skill-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.skill-grid img,.process {width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border-radius:4px}
+.process {display:block;align-content:center;padding-left:9%;background:#ff87b4;color:#171119;font:700 clamp(2rem,3.5vw,3.5rem)/1 var(--font-heading);letter-spacing:-.06em}
+.process i {font-style:normal;color:#651636}
+.skill-grid h3 {font:700 1.4rem var(--font-heading);margin:1.1rem 0 .55rem;letter-spacing:-.03em}
+.skill-grid p {color:#d8cdd2;margin:0;line-height:1.55}
+#stop-0 .rail-body {display:block}
+.keepsake {position:relative;margin-bottom:10px}
+.keepsake img {display:block}
+.keepsake .scan {position:absolute;left:44.45%;top:17.7%;width:11.8%;height:50.5%;object-fit:contain;background:#100d10;border-radius:12%;clip-path:polygon(0 0,100% 0,100% 72%,69% 66%,66% 75%,100% 94%,100% 100%,0 100%,0 91%,36% 75%,32% 66%,0 73%)}
+#stop-3 video {aspect-ratio:400/510;object-fit:cover}
+@media(max-width:760px){
+  #about .about-inner,.skill-grid {grid-template-columns:1fr;gap:2rem}
+  #about em {display:inline}
+  #about h2 {margin-bottom:0;font-size:clamp(2.6rem,10vw,4rem)}
+  .process {font-size:10vw}
+  .skill-grid {gap:2.5rem}
+  #projects .projects-sign-mobile {font-size:.72rem;letter-spacing:.03em}
+}
+
+#projects .projects-slot img {object-fit:contain;object-position:center}
+#projects .projects-slot {width:14.45%;margin-left:.28%}
+#projects .projects-slot:first-child {margin-left:.55%}
+#projects .projects-slot:nth-child(3) {margin-left:.13%}
+#projects .projects-slot:nth-child(4) {margin-left:.15%}
+#projects .projects-mobile-card img {object-fit:contain}
+#projects .projects-mobile-card {flex-shrink:0}

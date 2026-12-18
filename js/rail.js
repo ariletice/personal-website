@@ -11,8 +11,6 @@
     if (active < 0) return;
     const stop = stops[active];
     cards[active].querySelector('video')?.pause();
-    const details = cards[active].querySelector('details');
-    if (details) details.open = false;
     cards[active].scrollTop = 0;
     cards[active].hidden = true;
     stop.setAttribute('aria-expanded', 'false');
@@ -28,7 +26,12 @@
     if (returning || (hover && rail.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) return;
     entered = true;
     rail.classList.remove('play');
-    if (active === i) return;
+    if (active === i) {
+      if (!motion.matches && !cards[i].querySelector('video')?.currentTime) {
+        cards[i].querySelector('video')?.play().catch(() => {});
+      }
+      return;
+    }
     close();
     active = i;
     stops[i].setAttribute('aria-expanded', 'true');
@@ -39,10 +42,6 @@
 
   stops.forEach((stop, i) => {
     cards[i].hidden = true;
-    const details = cards[i].querySelector('details');
-    details?.addEventListener('toggle', () => {
-      if (!details.open) details.querySelector('video').pause();
-    });
     stop.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') open(i, true);
     });
@@ -59,7 +58,7 @@
       if (event.shiftKey && event.target === cards[i].querySelector('video, button')) {
         event.preventDefault();
         stop.focus();
-      } else if (!event.shiftKey && event.target === [...cards[i].querySelectorAll('button, summary, details[open] video, .rail-body > video')].pop() && stops[i+1]) {
+      } else if (!event.shiftKey && event.target === [...cards[i].querySelectorAll('button, .rail-body > video')].pop() && stops[i+1]) {
         event.preventDefault();
         stops[i+1].focus();
       }
