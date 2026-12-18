@@ -103,6 +103,7 @@
   .rail-key {bottom:4%;left:6%;font-size:2.65cqw;gap:1cqw}
   .rail-key b {width:5cqw;height:5cqw}
   .rail-key span {gap:2cqw}
+  .rail-card, .rail .stop {scroll-margin-block:12px}
   .ready .rail-cards {position:static;width:100%;transform:none}
   .ready .rail-card,.rail-card {max-height:none;margin-top:2cqw;border-radius:3cqw}
   .rail-card header {font-size:14px;padding-left:14px}

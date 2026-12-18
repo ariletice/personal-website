@@ -1,2 +1,26 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/v3"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/v3/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects"
+  to = "/#projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/#projects"
+  status = 301
+  force = true

@@ -3,6 +3,18 @@
   const stops = [...rail.querySelectorAll('.stop')];
   const cards = [...rail.querySelectorAll('.rail-card')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stacked = matchMedia('(max-width: 960px)');
+
+  function reveal(element) {
+    if (!stacked.matches) return;
+    const {top, bottom, height} = element.getBoundingClientRect();
+    if (top >= 12 && bottom <= window.innerHeight - 12) return;
+    element.scrollIntoView({
+      behavior: motion.matches ? 'instant' : 'smooth',
+      block: height > window.innerHeight - 24 ? 'start' : 'nearest'
+    });
+  }
+
   let active = -1;
   let returning = false;
   let entered = false;
@@ -19,6 +31,7 @@
       returning = true;
       stop.focus({preventScroll:true});
       returning = false;
+      reveal(stop);
     }
   }
 
@@ -46,7 +59,11 @@
       if (e.pointerType === 'mouse') open(i, true);
     });
     stop.addEventListener('focus', () => open(i));
-    stop.addEventListener('click', () => open(i));
+    stop.addEventListener('click', () => {
+      open(i);
+      // A tap can focus and open the card before the click arrives.
+      reveal(cards[i]);
+    });
     stop.addEventListener('keydown', event => {
       if (event.key === 'Tab' && !event.shiftKey && active === i) {
         event.preventDefault();
