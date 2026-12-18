@@ -11,7 +11,7 @@
   position:relative; aspect-ratio:1672/941; background:var(--photo) center/cover;
   isolation:isolate;
 }
-.rail-face::before,.rail-map {
+.rail-face::before {
   position:absolute; inset:0;
   clip-path:polygon(12% 6.3%,92% 15.7%,92% 88%,12% 92%);
 }
@@ -32,6 +32,7 @@
 }
 .rail-motto {top:22%;left:53.3%;border-left:1px solid #ffffff88;padding-left:2.5cqw;margin:0;font-size:.82cqw;letter-spacing:.21em}
 .rail-caption {right:10.5%;top:18%;font-size:.78cqw;transform:rotate(2deg)}
+.rail-map {position:absolute;left:12%;top:32%;width:55%;height:36.8%;overflow:hidden}
 .rail-map svg {display:block;width:100%;height:100%}
 .track {filter:drop-shadow(0 0 3px #ffffff26)}
 .stop {
@@ -46,12 +47,16 @@
 .s0::before,.s3::before {box-shadow:0 0 0 .3cqw #100d10,0 0 0 .59cqw white}
 .stop span {position:absolute;left:calc(50% + 1.5cqw);bottom:calc(50% + .15cqw);font:900 1.65cqw/1 Arial,sans-serif;letter-spacing:-.04em;text-align:left;white-space:nowrap}
 .stop small {display:block;font-size:.76cqw;letter-spacing:.15em;color:white}
-.s0 {left:24.58%;top:45.16%;--line:var(--orange)}
-.s1 {left:28.95%;top:54.2%;--line:var(--blue)}
-.s2 {left:28.95%;top:66%;--line:var(--blue)}
-.s3 {left:56.7%;top:78%;--line:var(--pink);color:var(--pink)}
-.s4 {left:56.58%;top:41.55%;--line:var(--lime);color:var(--lime)}
-.s4 span {bottom:32%}
+.s0 {--line:var(--orange)}
+.s1 {--line:var(--blue)}
+.s2 {--line:var(--blue)}
+.s3 {--line:var(--pink);color:var(--pink)}
+.s4 {--line:var(--lime);color:var(--lime)}
+.s0 span {left:calc(50% + 2cqw);top:calc(50% + .55cqw);bottom:auto}
+.s1 span {left:50%;transform:translateX(-50%);bottom:calc(50% + 1.2cqw)}
+.s2 span {bottom:50%}
+.s3 span {left:calc(50% + 2cqw);bottom:calc(50% + .6cqw)}
+.s4 span {left:50%;transform:translateX(-50%);top:calc(50% + 1.2cqw);bottom:auto}
 .stop:is(:hover,:focus-visible,[aria-expanded=true])::before {background:var(--line);filter:drop-shadow(0 0 .7cqw var(--line))}
 .stop:focus-visible {outline:2px dashed white;border-radius:50%}
 .rail-key {left:14.5%;bottom:12%;display:grid;gap:.28cqw;font:bold .94cqw Arial;letter-spacing:.055em;text-transform:uppercase}
@@ -95,12 +100,15 @@
   .rail-title span {font-size:2.3cqw}
   #experience .rail-title h2 {font-size:10.6cqw}
   .rail-caption,.rail-motto {display:none}
-  .rail-map {inset:0 auto auto -18%;width:157%;height:88.36cqw;clip-path:inset(29% 0 13% 0)}
+  .rail-map {left:0;top:26cqw;width:100%;height:51cqw}
   .stop::before {width:2.7cqw;height:2.7cqw;border-width:.7cqw}
   .s0::before,.s3::before {box-shadow:0 0 0 .65cqw #100d10,0 0 0 1.3cqw white}
   .stop span {font-size:3.6cqw;left:calc(50% + 3.2cqw)}
   .stop small {font-size:1.9cqw;letter-spacing:.02em}
-  .s3 span {left:calc(50% + 3.7cqw);bottom:calc(50% + 1cqw)}
+  .s0 span {left:calc(50% + 4cqw);top:calc(50% + 1.3cqw)}
+  .s1 span {left:50%;bottom:calc(50% + 3cqw)}
+  .s3 span {left:calc(50% + 4cqw);bottom:calc(50% + 1.4cqw)}
+  .s4 span {left:50%;top:calc(50% + 3cqw)}
   .rail-key {bottom:4%;left:6%;font-size:2.65cqw;gap:1cqw}
   .rail-key b {width:5cqw;height:5cqw}
   .rail-key span {gap:2cqw}
