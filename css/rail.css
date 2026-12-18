@@ -137,7 +137,8 @@
 .process i {font-style:normal;color:#651636}
 .skill-grid h3 {font:700 1.4rem var(--font-heading);margin:1.1rem 0 .55rem;letter-spacing:-.03em}
 .skill-grid p {color:#d8cdd2;margin:0;line-height:1.55}
-#stop-0 .rail-body {display:block}
+#stop-0 .rail-body, #stop-4 .rail-body {display:block}
+#stop-4 .rail-body img {display:block;height:auto;margin-bottom:10px}
 #stop-0 .keepsake {display:block;aspect-ratio:16/9;margin-bottom:10px}
 #stop-3 video {aspect-ratio:9/16;object-fit:contain;background:#100d10}
 @media(max-width:760px){
