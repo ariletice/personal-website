@@ -1529,31 +1529,30 @@ img, svg {
 
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  /* Keep all four panels in the same coordinate system as their links. */
   .hero-ads {
-    min-height: 6.75rem;
-    margin-bottom: -12px;
+    margin-bottom: -9px;
   }
 
   .hero-ads-housing {
-    height: 6.75rem;
-    object-fit: cover;
-    object-position: center 72%;
+    height: max(80px, 15vw);
+    object-fit: fill;
   }
 
-  .ad-home,
-  .ad-projects,
-  .ad-resume,
-  .ad-contact {
-    top: 16%;
-    height: 72%;
+  .ad-screen {
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
-  .ad-home { font-size: 1.2rem; }
-  .ad-projects { font-size: 1.15rem; }
-  .ad-resume { font-size: 0.82rem; letter-spacing: 0.02em; }
-  .ad-contact { font-size: 0.62rem; letter-spacing: 0.03em; }
+  .ad-home { font-size: 5vw; }
+  .ad-projects { font-size: 4vw; }
+  .ad-resume { font-size: 3.15vw; letter-spacing: 0.02em; }
+  .ad-contact { font-size: 2.65vw; letter-spacing: 0.03em; }
+}
 
+@media (max-width: 768px) {
   .hero-inner {
     padding: 0;
   }
@@ -1670,17 +1669,4 @@ img, svg {
   .footer-inner {
     flex-direction: column;
   }
-}
-
-@media (max-width: 430px) {
-  .hero-ads,
-  .hero-ads-housing {
-    min-height: 6.25rem;
-    height: 6.25rem;
-  }
-
-  .ad-home { font-size: 0.92rem; }
-  .ad-projects { font-size: 0.92rem; }
-  .ad-resume { font-size: 0.64rem; }
-  .ad-contact { font-size: 0.5rem; }
 }
