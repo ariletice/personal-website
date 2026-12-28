@@ -195,12 +195,14 @@
       <h2 id="projects-heading">What I’m<br><em>building with AI.</em></h2></div>
       <p>I’m learning to turn everyday business challenges into working tools, using AI to build, test and refine solutions to problems I’ve experienced firsthand.</p>
       </header>
-      <div class="wall">
-      <img width="1672" height="941" loading="lazy" src="assets/projects/station.png" alt="Two illuminated subway ads. SlotLift pairs a pink appointment calendar with a clock and lily. StockFlow shows a milk jug against a city skyline.">
+      <div class="wall" role="group" aria-label="Project platforms">
+      <div class="platform-track">
+      <div class="platform">
+      <img width="1672" height="941" fetchpriority="low" src="assets/projects/station.png" alt="Two illuminated subway ads. SlotLift pairs a pink appointment calendar with a clock and lily. StockFlow shows a milk jug against a city skyline.">
       <button aria-label="Read about SlotLift" data-project="slot">
       <video preload="none" muted playsinline loop poster="assets/projects/SlotLift.png" src="assets/projects/SlotLift.mp4" aria-label="SlotLift. Fill the gaps. Grow your revenue."></video></button>
       <button aria-label="Read about StockFlow" data-project="stock">
-      <img loading="lazy" src="assets/projects/stockflow-01.gif" alt="StockFlow. Inventory clarity before the morning rush.">
+      <img fetchpriority="low" src="assets/projects/stockflow-01.gif" alt="StockFlow. Inventory clarity before the morning rush.">
       <svg class="stock-copy" aria-hidden="true" viewBox="0 0 400 536" preserveAspectRatio="none">
       <defs>
       <pattern id="ink" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1" cy="1" r=".86" fill="#040e38" opacity=".34"/></pattern>
@@ -216,9 +218,55 @@
       <g fill="#fff8e8" font-family="Arial,sans-serif" font-size="21" font-weight="600">
       <text x="29" y="214">Inventory clarity</text><text x="29" y="240">before the</text><text x="29" y="266">morning rush.</text>
       </g></svg></button></div>
+      <div class="platform second" inert>
+        <img width="1672" height="941" fetchpriority="low" src="assets/projects/platform-02.webp" alt="">
+        <button data-project="trueview" aria-label="Read about 8K True View. A first look, reimagined.">
+          <span class="portrait-window" aria-hidden="true">
+            <img class="scan-original" src="assets/projects/hd.webp" alt="">
+            <span class="enhancement"><img src="assets/projects/true-view.webp" alt=""></span>
+            <span class="scan-light"></span>
+            <span class="image-label">HD</span><span class="image-label enhanced-label">TRUE VIEW</span>
+          </span>
+        </button>
+        <button data-project="bugs" aria-label="Read about Bug Season. When do pests peak in NYC restaurants?">
+          <svg viewBox="0 0 395 530" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <clipPath id="bug-cut"><path d="M0 496L0 445 25 405 84 364 137 341 174 339 186 345 195 362 179 400 151 423 108 457 37 501Z"/></clipPath>
+              <pattern id="paper-grain" width="25" height="29" patternUnits="userSpaceOnUse">
+                <image href="assets/projects/platform-02.webp" x="-1379" y="-601" width="1672" height="941"/>
+              </pattern>
+            </defs>
+            <path fill="#edd0ae" d="M0 390L74 367 111 355 143 333 198 316 225 456 180 474 131 490 64 504 39 514 0 500Z"/>
+            <path fill="url(#paper-grain)" opacity=".35" d="M0 390L74 367 111 355 143 333 198 316 225 456 180 474 131 490 64 504 39 514 0 500Z"/>
+            <path stroke="#d6bd16" stroke-width="5" fill="none" d="M187 310L193 282 M238 316Q325 238 393 223"/>
+            <path stroke="#edd0ae" stroke-width="6" fill="none" d="M179 349L187 310 M189 365L241 314 M209 440L235 462 265 480"/>
+            <g class="crawler">
+              <g fill="none" stroke="#210f0b" stroke-width="3">
+                <path class="feelers" d="M178 350Q198 296 186 282 M184 372Q277 246 390 222"/>
+                <path class="feet" d="M130 398L198 416 220 453 260 473 M123 415L168 453 171 475 M113 430L64 529 M95 367L37 380 3 424"/>
+              </g>
+              <image clip-path="url(#bug-cut)" href="assets/projects/platform-02.webp" x="-1141" y="-194" width="1672" height="941"/>
+            </g>
+            <g class="diner-slip"><image href="assets/projects/platform-02.webp" x="-1141" y="-194" width="1672" height="941"/></g>
+          </svg>
+        </button>
+      </div>
+      </div>
+      <div class="steel-post" aria-hidden="true"><span>PLATFORM<b>02</b></span></div>
+      </div>
+      <div class="platform-controls" role="group" aria-label="Choose a platform">
+        <button aria-label="Previous platform">←</button>
+        <span>Platform</span>
+        <button aria-label="Platform 1, SlotLift and StockFlow" aria-pressed="true">01</button>
+        <i aria-hidden="true"></i>
+        <button aria-label="Platform 2, 8K True View and Bug Season" aria-pressed="false">02</button>
+        <button aria-label="Next platform">→</button>
+      </div>
       <nav aria-label="Choose a project">
       <button data-project="slot">01 &nbsp; SlotLift ↓</button>
       <button data-project="stock">02 &nbsp; StockFlow ↓</button>
+      <button data-project="trueview" hidden>03 &nbsp; 8K True View ↓</button>
+      <button data-project="bugs" hidden>04 &nbsp; Bug Season ↓</button>
       <button class="pause">Pause ads</button>
       </nav>
       <article id="slot" tabindex="-1"><div>
@@ -244,6 +292,26 @@
       <p>Each time I revised the layout, I came back to that morning rush. What should someone see first? What can wait? Those questions helped me decide what to highlight, what to group together and what to leave out.</p>
       </div>
       </article>
+      <article id="trueview" hidden tabindex="-1"><div>
+        <small>Babes &amp; Bellies &nbsp; / &nbsp; AI imaging</small>
+        <h3>8K True View</h3>
+        <p>At Babes &amp; Bellies, I wanted families to take home a keepsake inspired by their ultrasound. I built a tool that lets our technicians guide the portrait and review it alongside the original scan.</p>
+      </div><div>
+        <h4>How it works</h4>
+        <p>A technician marks details to preserve, like a hand resting against a cheek. The tool generates two portraits, then asks the technician to compare their choice with the scan before sharing it.</p>
+        <h4>What I’m learning</h4>
+        <p>An AI portrait is an interpretation. Designing the review step taught me where the technician’s judgment matters most.</p>
+      </div></article>
+      <article id="bugs" hidden tabindex="-1"><div>
+        <small>NYC Open Data &nbsp; / &nbsp; Interactive storytelling</small>
+        <h3>Bug Season</h3>
+        <p>Which season would you guess has the highest rate of critical pest violations in NYC restaurants? I turned that question into an interactive story about the city’s inspection records.</p>
+      </div><div>
+        <h4>How it works</h4>
+        <p>I used the NYC Open Data API to compare 2025 initial inspections by season. Readers make a prediction, then see how pest violations compare with food temperature and worker hygiene issues.</p>
+        <h4>What I learned</h4>
+        <p>One inspection can produce several rows of data. Counting each inspection once helped me compare rates across seasons, even when the number of inspections varied.</p>
+      </div></article>
     </section>
 
     <section class="toolkit reveal" id="toolkit" aria-labelledby="skills-title">
